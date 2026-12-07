@@ -1,310 +1,199 @@
-import React, { useEffect, useRef, useState } from 'react'
-import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
-import { ChevronDown, Menu, Music2, X } from 'lucide-react'
-import { GUITAR_MODULES } from '../data/guitarLessons'
-import { MUSIC_THEORY_MODULES } from '../data/musicTheory'
-import { useProgress } from '../context/ProgressContext'
+import { useState, useEffect } from 'react';
+import { Link, useLocation } from 'react-router-dom';
+import { Menu, X, ChevronDown, Music2 } from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
 
-interface DropdownItem {
-  label: string
-  sublabel?: string
-  to: string
-}
+const navLinks = [
+  { name: 'Home', path: '/' },
+  { name: 'About Devano', path: '/about' },
+  { name: 'Musical Journey', path: '/journey' },
+  {
+    name: 'Academy',
+    path: '/guitar-academy',
+    dropdown: [
+      { name: 'Guitar Academy', path: '/guitar-academy', desc: '5 Modules: Beginner to Advanced' },
+      { name: 'Music Theory', path: '/music-theory', desc: 'Systematic Harmony & Scales' },
+    ],
+  },
+  { name: 'Interactive Tools', path: '/tools' },
+  { name: 'Music Journal', path: '/journal' },
+  { name: 'Contact', path: '/contact' },
+];
 
-interface NavEntry {
-  label: string
-  to: string
-  dropdown?: DropdownItem[]
-}
-
-const TOOL_LINKS: DropdownItem[] = [
-  { label: 'Interactive Fretboard', sublabel: '6 Senar × 15 Fret + Audio', to: '/tools?tab=fretboard' },
-  { label: 'Chord Explorer', sublabel: 'Struktur & Diagram Jari', to: '/tools?tab=chord-explorer' },
-  { label: 'Scale Explorer', sublabel: 'Major, Minor, Pentatonic, Blues', to: '/tools?tab=scale-explorer' },
-  { label: 'Digital Metronome', sublabel: 'BPM 40–240 + Visual Beat', to: '/tools?tab=metronome' },
-  { label: 'Music Dictionary', sublabel: 'Kamus Istilah Musik', to: '/tools?tab=dictionary' },
-]
-
-export const Navbar: React.FC = () => {
-  const [mobileOpen, setMobileOpen] = useState(false)
-  const [openDropdown, setOpenDropdown] = useState<string | null>(null)
-  const [mobileExpanded, setMobileExpanded] = useState<string | null>(null)
-  const [scrolled, setScrolled] = useState(false)
-  const location = useLocation()
-  const navigate = useNavigate()
-  const navRef = useRef<HTMLElement | null>(null)
-  const { overallPercentage } = useProgress()
-
-  const navEntries: NavEntry[] = [
-    { label: 'Home', to: '/' },
-    { label: 'About Devano', to: '/about' },
-    {
-      label: 'Guitar Lessons',
-      to: '/guitar',
-      dropdown: GUITAR_MODULES.map((m) => ({
-        label: `${m.number} — ${m.title}`,
-        sublabel: m.subtitle,
-        to: `/guitar?module=${m.id}`,
-      })),
-    },
-    {
-      label: 'Music Theory',
-      to: '/theory',
-      dropdown: MUSIC_THEORY_MODULES.map((m) => ({
-        label: `${m.number} — ${m.title}`,
-        sublabel: m.subtitle,
-        to: `/theory?module=${m.id}`,
-      })),
-    },
-    { label: 'Chord Library', to: '/chords' },
-    {
-      label: 'Interactive Tools',
-      to: '/tools',
-      dropdown: TOOL_LINKS,
-    },
-    { label: 'Music Quiz', to: '/quiz' },
-    { label: 'Contact', to: '/contact' },
-  ]
+export default function Navbar() {
+  const [isOpen, setIsOpen] = useState(false);
+  const [dropdownOpen, setDropdownOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const location = useLocation();
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12)
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    window.addEventListener('scroll', onScroll);
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   useEffect(() => {
-    setMobileOpen(false)
-    setOpenDropdown(null)
-  }, [location.pathname, location.search])
+    setIsOpen(false);
+    setDropdownOpen(false);
+  }, [location.pathname]);
 
-  useEffect(() => {
-    const handleClickOutside = (e: MouseEvent) => {
-      if (navRef.current && !navRef.current.contains(e.target as Node)) {
-        setOpenDropdown(null)
-      }
-    }
-    document.addEventListener('mousedown', handleClickOutside)
-    return () => document.removeEventListener('mousedown', handleClickOutside)
-  }, [])
-
-  const isRouteActive = (to: string) => {
-    if (to === '/') return location.pathname === '/'
-    return location.pathname.startsWith(to)
-  }
+  const isActive = (path: string) => {
+    if (path === '/') return location.pathname === '/';
+    return location.pathname.startsWith(path);
+  };
 
   return (
     <header
-      ref={navRef}
-      className={`sticky top-0 z-50 transition-all duration-300 ${
+      className={`sticky top-0 z-40 transition-all duration-300 border-b ${
         scrolled
-          ? 'border-b border-white/10 bg-[#090909]/92 backdrop-blur-xl shadow-2xl shadow-black/50'
-          : 'border-b border-white/5 bg-[#090909]/80 backdrop-blur-md'
+          ? 'bg-[#090909]/92 backdrop-blur-md border-[#242424]'
+          : 'bg-[#090909]/75 backdrop-blur-sm border-transparent'
       }`}
     >
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
-        {/* Brand Logo */}
-        <Link
-          to="/"
-          className="group flex items-center gap-3 focus:outline-none"
-          aria-label="DEVANO MUSIC ACADEMY Home"
-        >
-          <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#D6A85F]/40 bg-[#171717] text-[#D6A85F] transition-transform duration-300 group-hover:scale-105 group-hover:border-[#D6A85F]">
-            <Music2 className="h-5 w-5" />
-          </span>
-          <div className="leading-tight">
-            <span className="block font-display text-sm font-bold tracking-[0.14em] text-white sm:text-base">
-              DEVANO MUSIC ACADEMY
-            </span>
-            <span className="block text-[10px] font-medium uppercase tracking-[0.22em] text-[#D6A85F]">
-              By Devano Damian Herdy
-            </span>
-          </div>
-        </Link>
-
-        {/* Desktop Nav */}
-        <nav className="hidden items-center gap-1 xl:flex" aria-label="Main Navigation">
-          {navEntries.map((entry) => {
-            const active = isRouteActive(entry.to)
-            if (!entry.dropdown) {
-              return (
-                <NavLink
-                  key={entry.to}
-                  to={entry.to}
-                  className={`rounded-lg px-3 py-2 text-[13px] font-medium transition-colors ${
-                    active
-                      ? 'bg-[#D6A85F]/12 text-[#D6A85F]'
-                      : 'text-[#A1A1AA] hover:bg-white/5 hover:text-white'
-                  }`}
-                >
-                  {entry.label}
-                </NavLink>
-              )
-            }
-
-            const isOpen = openDropdown === entry.label
-            return (
-              <div
-                key={entry.to}
-                className="relative"
-                onMouseEnter={() => setOpenDropdown(entry.label)}
-                onMouseLeave={() => setOpenDropdown(null)}
-              >
-                <div className="flex items-center">
-                  <button
-                    type="button"
-                    onClick={() => navigate(entry.to)}
-                    className={`inline-flex items-center gap-1 rounded-lg px-3 py-2 text-[13px] font-medium transition-colors cursor-pointer ${
-                      active
-                        ? 'bg-[#D6A85F]/12 text-[#D6A85F]'
-                        : 'text-[#A1A1AA] hover:bg-white/5 hover:text-white'
-                    }`}
-                    aria-expanded={isOpen}
-                  >
-                    <span>{entry.label}</span>
-                    <ChevronDown
-                      className={`h-3.5 w-3.5 transition-transform duration-200 ${
-                        isOpen ? 'rotate-180 text-[#D6A85F]' : ''
-                      }`}
-                    />
-                  </button>
-                </div>
-
-                {isOpen && (
-                  <div className="absolute left-0 top-full pt-2 w-80 z-50">
-                    <div className="rounded-2xl border border-white/12 bg-[#121212]/98 p-2 shadow-2xl shadow-black/80 backdrop-blur-xl">
-                      <Link
-                        to={entry.to}
-                        className="mb-1 block rounded-xl border border-[#D6A85F]/20 bg-[#D6A85F]/8 px-3.5 py-2 text-xs font-semibold uppercase tracking-wider text-[#D6A85F] transition hover:bg-[#D6A85F]/15"
-                      >
-                        Buka Semua {entry.label} →
-                      </Link>
-                      <div className="space-y-0.5">
-                        {entry.dropdown.map((sub) => (
-                          <Link
-                            key={sub.to}
-                            to={sub.to}
-                            className="block rounded-xl px-3.5 py-2 transition hover:bg-white/6"
-                          >
-                            <span className="block text-xs font-semibold text-white">
-                              {sub.label}
-                            </span>
-                            {sub.sublabel && (
-                              <span className="block text-[11px] text-[#A1A1AA] line-clamp-1">
-                                {sub.sublabel}
-                              </span>
-                            )}
-                          </Link>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-                )}
-              </div>
-            )
-          })}
-        </nav>
-
-        {/* Right Progress Pill + Mobile Toggle */}
-        <div className="flex items-center gap-3">
-          <Link
-            to="/quiz#progress"
-            title="Lihat progres belajar & riwayat kuis"
-            className="hidden items-center gap-2 rounded-full border border-white/12 bg-[#171717] px-3 py-1.5 text-xs transition hover:border-[#D6A85F]/50 sm:inline-flex"
-          >
-            <span className="h-2 w-2 rounded-full bg-[#D6A85F]" />
-            <span className="text-[#A1A1AA]">Progress</span>
-            <span className="font-display font-semibold text-white">{overallPercentage}%</span>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex items-center justify-between h-16 sm:h-20">
+          {/* Brand */}
+          <Link to="/" className="flex items-center gap-3 group">
+            <div className="w-9 h-9 rounded-sm bg-[#171717] border border-[#242424] flex items-center justify-center group-hover:border-[#D97745] transition-colors">
+              <Music2 className="w-4 h-4 text-[#D97745]" />
+            </div>
+            <div className="leading-none">
+              <span className="font-condensed text-xl tracking-wider text-[#F4F1EA] block">
+                DEVANO MUSIC ACADEMY
+              </span>
+              <span className="text-[10px] tracking-[0.2em] uppercase text-[#A1A1AA]">
+                Street Sounds &bull; Theory
+              </span>
+            </div>
           </Link>
 
+          {/* Desktop Navigation */}
+          <nav className="hidden lg:flex items-center gap-1">
+            {navLinks.map((item) =>
+              item.dropdown ? (
+                <div
+                  key={item.name}
+                  className="relative"
+                  onMouseEnter={() => setDropdownOpen(true)}
+                  onMouseLeave={() => setDropdownOpen(false)}
+                >
+                  <button
+                    onClick={() => setDropdownOpen(!dropdownOpen)}
+                    className={`flex items-center gap-1 px-3 py-2 text-xs uppercase tracking-widest transition-colors ${
+                      location.pathname === '/guitar-academy' || location.pathname === '/music-theory'
+                        ? 'text-[#D97745] font-semibold'
+                        : 'text-[#A1A1AA] hover:text-[#F4F1EA]'
+                    }`}
+                  >
+                    {item.name}
+                    <ChevronDown className="w-3.5 h-3.5" />
+                  </button>
+                  <AnimatePresence>
+                    {dropdownOpen && (
+                      <motion.div
+                        initial={{ opacity: 0, y: 8 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: 8 }}
+                        transition={{ duration: 0.15 }}
+                        className="absolute left-0 top-full pt-2 w-64"
+                      >
+                        <div className="bg-[#171717] border border-[#242424] p-2 shadow-2xl">
+                          {item.dropdown.map((sub) => (
+                            <Link
+                              key={sub.path}
+                              to={sub.path}
+                              className={`block p-3 transition-colors border-l-2 ${
+                                isActive(sub.path)
+                                  ? 'border-[#D97745] bg-[#242424]/70 text-[#F4F1EA]'
+                                  : 'border-transparent hover:bg-[#242424]/40 text-[#A1A1AA] hover:text-[#F4F1EA]'
+                              }`}
+                            >
+                              <div className="text-xs uppercase tracking-widest font-semibold text-[#F4F1EA]">
+                                {sub.name}
+                              </div>
+                              <div className="text-[11px] text-[#A1A1AA] mt-0.5">{sub.desc}</div>
+                            </Link>
+                          ))}
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+              ) : (
+                <Link
+                  key={item.path}
+                  to={item.path}
+                  className={`px-3 py-2 text-xs uppercase tracking-widest transition-colors ${
+                    isActive(item.path)
+                      ? 'text-[#D97745] font-semibold'
+                      : 'text-[#A1A1AA] hover:text-[#F4F1EA]'
+                  }`}
+                >
+                  {item.name}
+                </Link>
+              )
+            )}
+          </nav>
+
+          {/* Mobile Menu Button */}
           <button
-            type="button"
-            onClick={() => setMobileOpen((prev) => !prev)}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/12 bg-[#171717] text-white transition hover:border-[#D6A85F]/60 xl:hidden cursor-pointer"
-            aria-label={mobileOpen ? 'Tutup menu navigasi' : 'Buka menu navigasi'}
-            aria-expanded={mobileOpen}
+            onClick={() => setIsOpen(!isOpen)}
+            aria-label="Toggle Menu"
+            className="lg:hidden p-2 text-[#F4F1EA] hover:text-[#D97745] transition-colors"
           >
-            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>
         </div>
       </div>
 
-      {/* Mobile Navigation Drawer */}
-      {mobileOpen && (
-        <div className="border-t border-white/10 bg-[#0d0d0d] px-4 py-4 xl:hidden max-h-[82vh] overflow-y-auto">
-          <div className="mb-3 flex items-center justify-between rounded-xl border border-white/10 bg-[#171717] px-3.5 py-2.5 text-xs">
-            <span className="text-[#A1A1AA]">Progres Kurikulum Kamu</span>
-            <Link to="/quiz#progress" className="font-display font-bold text-[#D6A85F]">
-              {overallPercentage}% Selesai →
-            </Link>
-          </div>
-          <nav className="space-y-1" aria-label="Mobile Navigation">
-            {navEntries.map((entry) => {
-              const active = isRouteActive(entry.to)
-              const expanded = mobileExpanded === entry.label
-
-              if (!entry.dropdown) {
-                return (
+      {/* Mobile Navigation */}
+      <AnimatePresence>
+        {isOpen && (
+          <motion.div
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: 'auto' }}
+            exit={{ opacity: 0, height: 0 }}
+            className="lg:hidden bg-[#171717] border-b border-[#242424] overflow-hidden"
+          >
+            <div className="px-4 py-4 space-y-1">
+              {navLinks.map((item) =>
+                item.dropdown ? (
+                  <div key={item.name} className="space-y-1 py-1">
+                    <div className="px-3 py-1 text-[10px] uppercase tracking-[0.2em] text-[#A1A1AA]">
+                      {item.name}
+                    </div>
+                    {item.dropdown.map((sub) => (
+                      <Link
+                        key={sub.path}
+                        to={sub.path}
+                        className={`block px-5 py-2.5 text-xs uppercase tracking-widest ${
+                          isActive(sub.path)
+                            ? 'text-[#D97745] bg-[#242424]/60 border-l-2 border-[#D97745]'
+                            : 'text-[#F4F1EA] hover:bg-[#242424]/40'
+                        }`}
+                      >
+                        {sub.name}
+                      </Link>
+                    ))}
+                  </div>
+                ) : (
                   <Link
-                    key={entry.to}
-                    to={entry.to}
-                    className={`block rounded-xl px-3.5 py-2.5 text-sm font-medium transition ${
-                      active
-                        ? 'bg-[#D6A85F]/15 text-[#D6A85F]'
-                        : 'text-white/90 hover:bg-white/5'
+                    key={item.path}
+                    to={item.path}
+                    className={`block px-3 py-2.5 text-xs uppercase tracking-widest ${
+                      isActive(item.path)
+                        ? 'text-[#D97745] bg-[#242424]/60 border-l-2 border-[#D97745]'
+                        : 'text-[#F4F1EA] hover:bg-[#242424]/40'
                     }`}
                   >
-                    {entry.label}
+                    {item.name}
                   </Link>
                 )
-              }
-
-              return (
-                <div key={entry.to} className="rounded-xl border border-white/8 bg-[#121212]">
-                  <div className="flex items-center justify-between px-3.5 py-2.5">
-                    <Link
-                      to={entry.to}
-                      className={`text-sm font-medium ${
-                        active ? 'text-[#D6A85F]' : 'text-white/90'
-                      }`}
-                    >
-                      {entry.label}
-                    </Link>
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setMobileExpanded((prev) =>
-                          prev === entry.label ? null : entry.label,
-                        )
-                      }
-                      className="rounded-lg p-1 text-[#A1A1AA] hover:bg-white/10 hover:text-white cursor-pointer"
-                      aria-label={`Toggle submenu ${entry.label}`}
-                    >
-                      <ChevronDown
-                        className={`h-4 w-4 transition-transform ${
-                          expanded ? 'rotate-180 text-[#D6A85F]' : ''
-                        }`}
-                      />
-                    </button>
-                  </div>
-                  {expanded && (
-                    <div className="space-y-1 border-t border-white/8 px-3 py-2">
-                      {entry.dropdown.map((sub) => (
-                        <Link
-                          key={sub.to}
-                          to={sub.to}
-                          className="block rounded-lg px-2.5 py-1.5 text-xs text-[#A1A1AA] hover:bg-white/5 hover:text-white"
-                        >
-                          {sub.label}
-                        </Link>
-                      ))}
-                    </div>
-                  )}
-                </div>
-              )
-            })}
-          </nav>
-        </div>
-      )}
+              )}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </header>
-  )
+  );
 }

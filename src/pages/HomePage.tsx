@@ -1,547 +1,350 @@
-import React from 'react'
-import { Link } from 'react-router-dom'
-import { motion } from 'framer-motion'
-import {
-  ArrowRight,
-  BookOpen,
-  Compass,
-  Guitar,
-  Layers,
-  Music,
-  Sliders,
-  Sparkles,
-} from 'lucide-react'
-import { BRAND_IDENTITY, CREATOR_PROFILE } from '../data/brand'
-import { SoundWaveDivider } from '../components/MusicVisuals'
+import { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
+import { motion } from 'framer-motion';
+import { ArrowRight, Upload, Guitar, BookOpen, Sliders, Disc3, Mail, Sparkles } from 'lucide-react';
+import SoundWave from '../components/SoundWave';
 
 const fadeUp = {
-  hidden: { opacity: 0, y: 24 },
-  visible: (delay = 0) => ({
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.65, delay, ease: [0.22, 1, 0.36, 1] as const },
-  }),
-}
+  initial: { opacity: 0, y: 24 },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: { once: true, margin: '-60px' },
+  transition: { duration: 0.55 },
+};
 
-export const HomePage: React.FC = () => {
-  const pillars = [
-    {
-      number: '01',
-      title: 'Structured Learning',
-      description: 'Materi disusun dari dasar hingga lanjutan.',
-      detail: 'Lima modul gitar dan enam modul teori musik yang mengalir berurutan tanpa membuat pemula kewalahan.',
-      icon: Layers,
-    },
-    {
-      number: '02',
-      title: 'Interactive Experience',
-      description: 'Belajar melalui alat musik digital dan simulasi interaktif.',
-      detail: 'Fretboard interaktif bersuara nyata, Chord & Scale Explorer, Metronome studio, dan sistem kuis otomatis.',
-      icon: Sliders,
-    },
-    {
-      number: '03',
-      title: 'Easy to Understand',
-      description: 'Penjelasan teori musik menggunakan bahasa yang mudah dipahami.',
-      detail: 'Konsep musik dijelaskan dalam bahasa Indonesia yang jernih sambil menjaga istilah musik profesional.',
-      icon: BookOpen,
-    },
-  ]
+export default function HomePage() {
+  const [heroPhoto, setHeroPhoto] = useState<string | null>(null);
 
-  const journeyStages = [
-    {
-      stage: '01 · BEGINNER',
-      title: 'Beginner',
-      subtitle: 'Fondasi Instrumen & Nada',
-      points: [
-        'Anatomi gitar, Standard Tuning (E-A-D-G-B-E), dan postur bermain',
-        'Open chords utama (C, D, E, G, A, Am, Em, Dm) & strumming dasar',
-        'Pengenalan 12 nada, Natural Notes, Sharp (#), Flat (b), dan notasi dasar',
-      ],
-      ctaLabel: 'Mulai Modul Pemula',
-      to: '/guitar?module=module-01',
-    },
-    {
-      stage: '02 · INTERMEDIATE',
-      title: 'Intermediate',
-      subtitle: 'Ekspresi Teknik & Harmoni',
-      points: [
-        'Barre chords, Seventh chords (Maj7, Dom7, Min7), dan Suspended chords',
-        'Alternate picking, Fingerstyle, Hammer-on, Pull-off, Bend, & Vibrato',
-        'Major/Minor/Pentatonic/Blues Scales, Diatonic Chords, & Circle of Fifths',
-      ],
-      ctaLabel: 'Eksplorasi Teknik & Scale',
-      to: '/theory?module=theory-03',
-    },
-    {
-      stage: '03 · ADVANCED',
-      title: 'Advanced',
-      subtitle: 'Aransemen, Improvisasi & Komposisi',
-      points: [
-        'Modal Scales (Ionian–Locrian), Chord Inversions & Extensions (9th–13th)',
-        'Harmonic Function, Modulasi, dan Analisis Progresi Lagu',
-        'Improvisation, Musical Arrangement, Songwriting & Composition',
-      ],
-      ctaLabel: 'Masuki Teori Lanjutan',
-      to: '/theory?module=theory-06',
-    },
-  ]
+  useEffect(() => {
+    const saved = localStorage.getItem('devano_hero_photo');
+    if (saved) setHeroPhoto(saved);
+  }, []);
 
-  const featuredLessons = [
-    {
-      tag: 'GUITAR ACADEMY',
-      title: 'Guitar Chords & Finger Position Diagrams',
-      description:
-        'Pelajari Major, Minor, Seventh, Suspended, hingga Barre Chords lengkap dengan diagram jari interaktif dan audio strum.',
-      image: '/images/studio-guitar.jpg',
-      alt: 'Close-up leher gitar di studio rekaman dengan pencahayaan hangat',
-      to: '/guitar?module=module-03',
-    },
-    {
-      tag: 'MUSIC THEORY',
-      title: 'Scales, Harmony & Circle of Fifths',
-      description:
-        'Pahami bagaimana 12 nada membentuk Major Scale, Pentatonic, Diatonic Chords, hingga komposisi musik utuh.',
-      image: '/images/studio-theory.jpg',
-      alt: 'Gitar akustik dan partitur notasi musik di meja studio gelap',
-      to: '/theory?module=theory-05',
-    },
-    {
-      tag: 'INTERACTIVE STUDIO',
-      title: 'Interactive Fretboard, Chord & Scale Tools',
-      description:
-        'Klik fret mana saja dari 6 senar × 15 fret untuk mendengar bunyi asli, melihat interval tuning, dan memvisualisasikan scale.',
-      image: null,
-      alt: '',
-      to: '/tools?tab=fretboard',
-    },
-  ]
+  const handlePhotoUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      const result = reader.result as string;
+      setHeroPhoto(result);
+      localStorage.setItem('devano_hero_photo', result);
+    };
+    reader.readAsDataURL(file);
+  };
 
   return (
     <div className="overflow-hidden">
-      {/* HERO SECTION (Asymmetrical Dark Luxury Studio) */}
-      <section className="relative studio-grid-bg border-b border-white/10">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-28 right-0 h-[420px] w-[420px] rounded-full bg-[#D6A85F]/10 blur-[140px]"
-        />
-        <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 py-14 sm:px-6 md:py-20 lg:grid-cols-12 lg:gap-10 lg:px-8">
-          {/* Left Editorial Column */}
-          <div className="lg:col-span-7 space-y-6">
+      {/* 1. HERO INTRODUCTION */}
+      <section className="relative min-h-[88vh] flex items-center border-b border-[#242424] py-16 lg:py-24">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             <motion.div
-              initial="hidden"
-              animate="visible"
-              variants={fadeUp}
-              custom={0}
-              className="inline-flex items-center gap-2.5 rounded-full border border-[#D6A85F]/35 bg-[#171717] px-4 py-1.5 text-xs font-medium tracking-[0.16em] text-[#D6A85F]"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6 }}
+              className="lg:col-span-7 space-y-6"
             >
-              <Sparkles className="h-3.5 w-3.5" />
-              <span>{BRAND_IDENTITY.name}</span>
-            </motion.div>
-
-            <motion.h1
-              initial="hidden"
-              animate="visible"
-              variants={fadeUp}
-              custom={0.08}
-              className="font-display text-4xl font-bold leading-[1.03] tracking-tight text-white sm:text-5xl lg:text-6xl"
-            >
-              {BRAND_IDENTITY.heroHeadline}
-            </motion.h1>
-
-            <motion.p
-              initial="hidden"
-              animate="visible"
-              variants={fadeUp}
-              custom={0.16}
-              className="font-editorial text-2xl italic text-[#D6A85F] sm:text-3xl"
-            >
-              {BRAND_IDENTITY.heroSubheadline}
-            </motion.p>
-
-            <motion.p
-              initial="hidden"
-              animate="visible"
-              variants={fadeUp}
-              custom={0.24}
-              className="max-w-xl text-base leading-relaxed text-[#A1A1AA] sm:text-lg"
-            >
-              {BRAND_IDENTITY.heroDescription}
-            </motion.p>
-
-            <motion.div
-              initial="hidden"
-              animate="visible"
-              variants={fadeUp}
-              custom={0.3}
-              className="flex flex-wrap items-center gap-4 pt-2"
-            >
-              <Link
-                to="/guitar"
-                className="inline-flex items-center gap-2.5 rounded-full bg-[#D6A85F] px-7 py-3.5 text-sm font-bold tracking-wider text-[#090909] transition duration-300 hover:bg-[#e3ba78] hover:shadow-lg hover:shadow-[#D6A85F]/20"
-              >
-                START LEARNING
-                <ArrowRight className="h-4 w-4" />
-              </Link>
-              <Link
-                to="/theory"
-                className="inline-flex items-center gap-2.5 rounded-full border border-white/20 bg-[#171717] px-7 py-3.5 text-sm font-semibold tracking-wider text-white transition duration-300 hover:border-[#D6A85F] hover:text-[#D6A85F]"
-              >
-                EXPLORE MUSIC THEORY
-              </Link>
-            </motion.div>
-
-            {/* Editorial Studio Metadata Bar */}
-            <motion.div
-              initial="hidden"
-              animate="visible"
-              variants={fadeUp}
-              custom={0.38}
-              className="flex flex-wrap items-center gap-6 border-t border-white/10 pt-6"
-            >
-              <div>
-                <p className="text-[11px] uppercase tracking-[0.2em] text-[#A1A1AA]">
-                  Tagline
-                </p>
-                <p className="text-sm font-medium text-white">
-                  “{BRAND_IDENTITY.tagline}”
-                </p>
+              <div className="inline-flex items-center gap-3 px-3 py-1.5 bg-[#171717] border border-[#242424] text-[11px] uppercase tracking-[0.22em] text-[#D8C9AA]">
+                <span className="w-2 h-2 rounded-full bg-[#D97745]" />
+                DEVANO DAMIAN HERDY &bull; STUDENT. GUITARIST. MUSIC ENTHUSIAST.
               </div>
-              <div className="hidden h-8 w-px bg-white/10 sm:block" />
-              <SoundWaveDivider />
-            </motion.div>
-          </div>
 
-          {/* Right Asymmetrical Visual Portrait of Founder */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.96, y: 20 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            transition={{ duration: 0.75, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-5"
-          >
-            <div className="relative mx-auto max-w-md">
-              {/* Decorative offset frame */}
-              <div
-                aria-hidden="true"
-                className="absolute -bottom-4 -right-4 h-full w-full rounded-3xl border border-[#D6A85F]/35 bg-[#171717]/40"
-              />
-              <div className="relative overflow-hidden rounded-3xl border border-white/15 bg-[#171717] shadow-2xl">
-                <div className="aspect-[4/5] w-full overflow-hidden">
-                  <img
-                    src={CREATOR_PROFILE.photos.hero.src}
-                    alt={CREATOR_PROFILE.photos.hero.alt}
-                    className="h-full w-full object-cover object-top transition-transform duration-700 hover:scale-[1.03]"
-                  />
-                </div>
-                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#090909] via-[#090909]/85 to-transparent p-6 pt-16">
-                  <div className="flex items-end justify-between gap-4">
-                    <div>
-                      <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#D6A85F]">
-                        Founder &amp; Creator
-                      </span>
-                      <p className="font-display text-xl font-bold text-white">
-                        {CREATOR_PROFILE.fullName}
+              <h1 className="font-condensed text-5xl sm:text-7xl lg:text-8xl tracking-tight leading-[0.94] text-[#F4F1EA]">
+                BUILT BY MUSIC.
+                <br />
+                <span className="text-[#D97745]">INSPIRED BY THE STREETS.</span>
+              </h1>
+
+              <p className="font-serif italic text-2xl sm:text-3xl text-[#D8C9AA]">
+                "Learn Guitar. Understand Music. Find Your Own Sound."
+              </p>
+
+              <p className="text-base sm:text-lg text-[#A1A1AA] max-w-xl leading-relaxed">
+                Perjalanan seorang musisi muda yang menggabungkan pengalaman live performance,
+                kultur musik independen, dan pembelajaran gitar dalam satu platform.
+              </p>
+
+              <div className="flex flex-wrap gap-4 pt-2">
+                <Link
+                  to="/guitar-academy"
+                  className="inline-flex items-center gap-2 px-6 py-3.5 bg-[#D97745] text-[#090909] font-semibold text-xs uppercase tracking-widest hover:bg-[#D8C9AA] transition-colors"
+                >
+                  EXPLORE THE ACADEMY
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+                <Link
+                  to="/journey"
+                  className="inline-flex items-center gap-2 px-6 py-3.5 bg-[#171717] border border-[#242424] text-[#F4F1EA] font-semibold text-xs uppercase tracking-widest hover:border-[#D97745] transition-colors"
+                >
+                  DISCOVER MY JOURNEY
+                </Link>
+              </div>
+            </motion.div>
+
+            {/* Editorial Portrait Frame */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.96 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.7, delay: 0.1 }}
+              className="lg:col-span-5"
+            >
+              <div className="relative bg-[#171717] border border-[#242424] p-3">
+                <div className="aspect-[4/5] bg-[#090909] border border-[#242424] relative overflow-hidden flex flex-col items-center justify-center text-center">
+                  {heroPhoto ? (
+                    <img
+                      src={heroPhoto}
+                      alt="Devano Damian Herdy"
+                      className="w-full h-full object-cover grayscale contrast-125 hover:grayscale-0 transition-all duration-700"
+                    />
+                  ) : (
+                    <div className="p-8 space-y-4">
+                      <div className="w-16 h-16 mx-auto rounded-full bg-[#171717] border border-[#242424] flex items-center justify-center">
+                        <Upload className="w-6 h-6 text-[#D97745]" />
+                      </div>
+                      <div className="font-condensed text-2xl tracking-wider text-[#F4F1EA]">
+                        DEVANO DAMIAN HERDY
+                      </div>
+                      <p className="text-xs text-[#A1A1AA] max-w-xs mx-auto leading-relaxed">
+                        Unggah foto asli Devano untuk melengkapi komposisi editorial hero section.
+                        Foto tersimpan otomatis di browser Anda.
                       </p>
-                      <p className="text-xs text-[#A1A1AA]">
-                        {CREATOR_PROFILE.school} · {CREATOR_PROFILE.label}
-                      </p>
+                      <label className="inline-block cursor-pointer px-4 py-2 bg-[#242424] hover:bg-[#D97745] hover:text-[#090909] text-xs uppercase tracking-widest transition-colors">
+                        Upload Foto Devano
+                        <input
+                          type="file"
+                          accept="image/*"
+                          onChange={handlePhotoUpload}
+                          className="hidden"
+                        />
+                      </label>
                     </div>
-                    <Link
-                      to="/about"
-                      className="shrink-0 rounded-full border border-[#D6A85F]/40 bg-[#090909]/80 px-3.5 py-1.5 text-xs font-medium text-[#D6A85F] transition hover:bg-[#D6A85F] hover:text-[#090909]"
-                    >
-                      Profil →
-                    </Link>
-                  </div>
+                  )}
+
+                  {heroPhoto && (
+                    <label className="absolute bottom-3 right-3 cursor-pointer px-3 py-1.5 bg-[#090909]/85 border border-[#242424] text-[10px] uppercase tracking-widest text-[#F4F1EA] hover:border-[#D97745]">
+                      Ganti Foto
+                      <input
+                        type="file"
+                        accept="image/*"
+                        onChange={handlePhotoUpload}
+                        className="hidden"
+                      />
+                    </label>
+                  )}
+                </div>
+                <div className="pt-3 flex items-center justify-between text-[10px] uppercase tracking-[0.2em] text-[#A1A1AA]">
+                  <span>SMK TELKOM MALANG &bull; X TKJ 2</span>
+                  <span className="text-[#D97745]">FOUNDER</span>
                 </div>
               </div>
-            </div>
-          </motion.div>
+            </motion.div>
+          </div>
         </div>
       </section>
 
-      {/* SECTION: WHY LEARN WITH US? */}
-      <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
-        <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
-          <div className="lg:col-span-5 space-y-3">
-            <span className="text-xs font-semibold uppercase tracking-[0.24em] text-[#D6A85F]">
-              WHY LEARN WITH US?
-            </span>
-            <h2 className="font-display text-3xl font-bold text-white sm:text-4xl">
-              Musik Dipahami dengan Struktur, Bukan Sekadar Hafalan.
+      {/* 2. ABOUT THE FOUNDER */}
+      <motion.section {...fadeUp} className="py-20 border-b border-[#242424] bg-[#171717]/40">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div className="lg:col-span-4 space-y-3">
+            <span className="text-xs uppercase tracking-[0.22em] text-[#D97745]">01 / About The Founder</span>
+            <h2 className="font-condensed text-4xl sm:text-5xl text-[#F4F1EA]">
+              DEVANO DAMIAN HERDY
             </h2>
-          </div>
-          <div className="lg:col-span-7">
-            <p className="max-w-2xl text-base leading-relaxed text-[#A1A1AA]">
-              {BRAND_IDENTITY.brandDescription}
+            <p className="text-xs uppercase tracking-widest text-[#D8C9AA]">
+              Pelajar SMK Telkom Malang &bull; Kelas X TKJ 2
             </p>
+            <SoundWave className="pt-2" />
+          </div>
+          <div className="lg:col-span-8 space-y-5">
+            <blockquote className="font-serif italic text-2xl sm:text-3xl text-[#F4F1EA] border-l-2 border-[#D97745] pl-5">
+              "Not just a student. Not just a guitarist. A young musician learning, creating, and living through music."
+            </blockquote>
+            <p className="text-[#A1A1AA] leading-relaxed">
+              Dekat dengan kultur musik jalanan, festival, komunitas musik, dan suasana live performance,
+              Devano percaya bahwa pengalaman bermusik tidak hanya ditemukan di studio atau ruang latihan,
+              tetapi di setiap panggung dan kesempatan untuk memainkan musik.
+            </p>
+            <Link
+              to="/about"
+              className="inline-flex items-center gap-2 text-xs uppercase tracking-widest text-[#D97745] hover:text-[#D8C9AA]"
+            >
+              Baca Profil Lengkap <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
           </div>
         </div>
+      </motion.section>
 
-        <div className="mt-12 grid gap-6 md:grid-cols-3">
-          {pillars.map((pillar, idx) => {
-            const Icon = pillar.icon
-            return (
-              <motion.div
-                key={pillar.number}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.5, delay: idx * 0.1 }}
-                className="group relative flex flex-col justify-between rounded-3xl border border-white/10 bg-[#121212] p-7 transition-all duration-300 hover:-translate-y-1 hover:border-[#D6A85F]/45 hover:bg-[#171717]"
-              >
-                <div>
-                  <div className="mb-6 flex items-center justify-between">
-                    <span className="flex h-12 w-12 items-center justify-center rounded-2xl border border-[#D6A85F]/30 bg-[#D6A85F]/10 text-[#D6A85F]">
-                      <Icon className="h-5 w-5" />
-                    </span>
-                    <span className="font-editorial text-2xl italic text-white/25 group-hover:text-[#D6A85F]/70 transition">
-                      {pillar.number}
-                    </span>
-                  </div>
-                  <h3 className="font-display text-xl font-bold text-white">
-                    {pillar.title}
-                  </h3>
-                  <p className="mt-2 text-sm font-medium text-[#D6A85F]">
-                    {pillar.description}
-                  </p>
-                  <p className="mt-3 text-sm leading-relaxed text-[#A1A1AA]">
-                    {pillar.detail}
-                  </p>
-                </div>
-              </motion.div>
-            )
-          })}
-        </div>
-      </section>
-
-      {/* SECTION: LEARNING JOURNEY */}
-      <section className="border-y border-white/10 bg-[#0d0d0d]">
-        <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
-          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-            <div className="space-y-3">
-              <span className="text-xs font-semibold uppercase tracking-[0.24em] text-[#D6A85F]">
-                LEARNING JOURNEY
-              </span>
-              <h2 className="font-display text-3xl font-bold text-white sm:text-4xl">
-                Peta Perjalanan Belajarmu
+      {/* 3 & 4. MY MUSICAL JOURNEY & FEATURED PERFORMANCES */}
+      <motion.section {...fadeUp} className="py-20 border-b border-[#242424]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div>
+              <span className="text-xs uppercase tracking-[0.22em] text-[#D97745]">02 / Stage & Streets</span>
+              <h2 className="font-condensed text-4xl sm:text-5xl text-[#F4F1EA] mt-1">
+                FEATURED PERFORMANCES & JOURNEY
               </h2>
             </div>
-            <p className="max-w-md text-sm text-[#A1A1AA]">
-              Tiga tahapan kurasi materi untuk membimbingmu dari senar pertama hingga mampu menganalisis harmoni dan berkarya.
-            </p>
+            <Link
+              to="/journey"
+              className="text-xs uppercase tracking-widest text-[#D8C9AA] hover:text-[#D97745] inline-flex items-center gap-1"
+            >
+              Lihat Timeline Lengkap <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
           </div>
 
-          <div className="mt-12 grid gap-6 lg:grid-cols-3">
-            {journeyStages.map((item, idx) => (
-              <motion.div
-                key={item.title}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.5, delay: idx * 0.1 }}
-                className={`flex flex-col justify-between rounded-3xl border p-7 transition ${
-                  idx === 1
-                    ? 'border-[#D6A85F]/40 bg-[#171717]'
-                    : 'border-white/10 bg-[#111111]'
-                }`}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+            {[
+              {
+                num: 'EXP 01',
+                title: 'Spectashow Moklet ke-34',
+                desc: 'Menjadi bagian dari pengalaman tampil dalam event Spectashow Moklet ke-34 di SMK Telkom Malang.',
+              },
+              {
+                num: 'EXP 02',
+                title: 'Antareja Season 4',
+                desc: 'Salah satu pengalaman bermusik Devano di panggung Antareja Season 4, bagian dari perkembangan musikalnya.',
+              },
+              {
+                num: 'EXP 03',
+                title: 'Live Music & Coffee Culture',
+                desc: 'Mengisi live music di beberapa tempat kopi sebagai ruang eksplorasi musik dan interaksi dengan pendengar.',
+              },
+              {
+                num: 'EXP 04',
+                title: 'Music Festivals',
+                desc: 'Mengikuti berbagai kegiatan festival musik untuk mengenal atmosfer pertunjukan dan komunitas musik.',
+              },
+            ].map((item) => (
+              <div
+                key={item.num}
+                className="bg-[#171717] border border-[#242424] p-6 flex flex-col justify-between hover:border-[#D97745]/70 transition-colors"
               >
                 <div>
-                  <span className="text-xs font-semibold tracking-[0.22em] text-[#D6A85F]">
-                    {item.stage}
-                  </span>
-                  <h3 className="mt-3 font-display text-2xl font-bold text-white">
-                    {item.title}
-                  </h3>
-                  <p className="mt-1 font-editorial text-lg italic text-white/75">
-                    {item.subtitle}
-                  </p>
-                  <ul className="mt-6 space-y-3 border-t border-white/10 pt-5 text-sm text-[#A1A1AA]">
-                    {item.points.map((pt) => (
-                      <li key={pt} className="flex items-start gap-2.5">
-                        <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#D6A85F]" />
-                        <span>{pt}</span>
-                      </li>
-                    ))}
-                  </ul>
+                  <span className="text-[11px] font-mono text-[#D97745] tracking-widest">{item.num}</span>
+                  <h3 className="font-display text-xl font-semibold text-[#F4F1EA] mt-2">{item.title}</h3>
+                  <p className="text-sm text-[#A1A1AA] mt-3 leading-relaxed">{item.desc}</p>
                 </div>
-
                 <Link
-                  to={item.to}
-                  className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-[#D6A85F] transition hover:gap-3"
+                  to="/journey"
+                  className="mt-6 text-[11px] uppercase tracking-widest text-[#D8C9AA] hover:text-[#D97745] inline-flex items-center gap-1"
                 >
-                  {item.ctaLabel}
-                  <ArrowRight className="h-4 w-4" />
+                  Dokumentasi <ArrowRight className="w-3 h-3" />
                 </Link>
-              </motion.div>
+              </div>
             ))}
           </div>
         </div>
-      </section>
+      </motion.section>
 
-      {/* SECTION: FEATURED LESSONS (Asymmetrical Layout) */}
-      <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
-        <div className="mb-12 flex flex-col justify-between gap-6 md:flex-row md:items-end">
-          <div className="space-y-3">
-            <span className="text-xs font-semibold uppercase tracking-[0.24em] text-[#D6A85F]">
-              FEATURED LESSONS
-            </span>
-            <h2 className="font-display text-3xl font-bold text-white sm:text-4xl">
-              Materi Unggulan &amp; Studio Interaktif
+      {/* 5, 6, 7. ACADEMY & INTERACTIVE TOOLS */}
+      <motion.section {...fadeUp} className="py-20 border-b border-[#242424] bg-[#171717]/30">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+          <div>
+            <span className="text-xs uppercase tracking-[0.22em] text-[#D97745]">03 / The Academy</span>
+            <h2 className="font-condensed text-4xl sm:text-5xl text-[#F4F1EA] mt-1">
+              LEARN GUITAR. UNDERSTAND THEORY.
             </h2>
           </div>
-          <Link
-            to="/chords"
-            className="inline-flex items-center gap-2 text-sm font-semibold text-[#D6A85F] hover:underline"
-          >
-            Jelajahi Chord Library Lengkap
-            <ArrowRight className="h-4 w-4" />
-          </Link>
-        </div>
 
-        <div className="grid gap-6 lg:grid-cols-12">
-          {/* Card 1 - Wide Editorial Card */}
-          <Link
-            to={featuredLessons[0].to}
-            className="group relative overflow-hidden rounded-3xl border border-white/10 bg-[#121212] lg:col-span-7 transition hover:border-[#D6A85F]/50"
-          >
-            <div className="grid h-full sm:grid-cols-2">
-              <div className="aspect-[4/3] sm:aspect-auto overflow-hidden">
-                <img
-                  src={featuredLessons[0].image!}
-                  alt={featuredLessons[0].alt}
-                  className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                />
-              </div>
-              <div className="flex flex-col justify-between p-7">
-                <div>
-                  <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold tracking-[0.2em] text-[#D6A85F]">
-                    <Guitar className="h-3.5 w-3.5" />
-                    {featuredLessons[0].tag}
-                  </span>
-                  <h3 className="mt-3 font-display text-2xl font-bold text-white">
-                    {featuredLessons[0].title}
-                  </h3>
-                  <p className="mt-3 text-sm leading-relaxed text-[#A1A1AA]">
-                    {featuredLessons[0].description}
-                  </p>
-                </div>
-                <span className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-[#D6A85F]">
-                  Buka Materi <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                </span>
-              </div>
-            </div>
-          </Link>
-
-          {/* Card 2 - Tall Editorial Card */}
-          <Link
-            to={featuredLessons[1].to}
-            className="group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-white/10 bg-[#121212] lg:col-span-5 transition hover:border-[#D6A85F]/50"
-          >
-            <div className="aspect-[16/9] w-full overflow-hidden">
-              <img
-                src={featuredLessons[1].image!}
-                alt={featuredLessons[1].alt}
-                className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-              />
-            </div>
-            <div className="flex flex-1 flex-col justify-between p-7">
-              <div>
-                <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold tracking-[0.2em] text-[#D6A85F]">
-                  <Music className="h-3.5 w-3.5" />
-                  {featuredLessons[1].tag}
-                </span>
-                <h3 className="mt-3 font-display text-2xl font-bold text-white">
-                  {featuredLessons[1].title}
-                </h3>
-                <p className="mt-2.5 text-sm leading-relaxed text-[#A1A1AA]">
-                  {featuredLessons[1].description}
-                </p>
-              </div>
-              <span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-[#D6A85F]">
-                Pelajari Teori <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-              </span>
-            </div>
-          </Link>
-
-          {/* Card 3 - Full-width Interactive Studio Preview Banner */}
-          <Link
-            to={featuredLessons[2].to}
-            className="group flex flex-col justify-between gap-6 rounded-3xl border border-[#D6A85F]/30 bg-gradient-to-r from-[#171717] via-[#121212] to-[#171717] p-8 lg:col-span-12 md:flex-row md:items-center transition hover:border-[#D6A85F]"
-          >
-            <div className="space-y-2.5 max-w-2xl">
-              <span className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-[0.2em] text-[#D6A85F]">
-                <Compass className="h-4 w-4" />
-                {featuredLessons[2].tag}
-              </span>
-              <h3 className="font-display text-2xl font-bold text-white sm:text-3xl">
-                {featuredLessons[2].title}
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <Link
+              to="/guitar-academy"
+              className="group bg-[#171717] border border-[#242424] p-8 hover:border-[#D97745] transition-colors"
+            >
+              <Guitar className="w-8 h-8 text-[#D97745] mb-5" />
+              <h3 className="font-condensed text-3xl text-[#F4F1EA] group-hover:text-[#D97745] transition-colors">
+                GUITAR LEARNING CENTER
               </h3>
-              <p className="text-sm leading-relaxed text-[#A1A1AA]">
-                {featuredLessons[2].description}
+              <p className="text-sm text-[#A1A1AA] mt-3 leading-relaxed">
+                5 Modul terstruktur dari pengenalan anatomi gitar, chord, teknik ekspresif, hingga rutinitas latihan harian.
+              </p>
+              <span className="mt-6 inline-flex items-center gap-2 text-xs uppercase tracking-widest text-[#D8C9AA]">
+                Buka 5 Modul <ArrowRight className="w-3.5 h-3.5" />
+              </span>
+            </Link>
+
+            <Link
+              to="/music-theory"
+              className="group bg-[#171717] border border-[#242424] p-8 hover:border-[#D97745] transition-colors"
+            >
+              <BookOpen className="w-8 h-8 text-[#D97745] mb-5" />
+              <h3 className="font-condensed text-3xl text-[#F4F1EA] group-hover:text-[#D97745] transition-colors">
+                MUSIC THEORY ACADEMY
+              </h3>
+              <p className="text-sm text-[#A1A1AA] mt-3 leading-relaxed">
+                Kurikulum teori musik lengkap: 12 nada, interval, scales, triads, Circle of Fifths, hingga songwriting.
+              </p>
+              <span className="mt-6 inline-flex items-center gap-2 text-xs uppercase tracking-widest text-[#D8C9AA]">
+                Pelajari Teori <ArrowRight className="w-3.5 h-3.5" />
+              </span>
+            </Link>
+
+            <Link
+              to="/tools"
+              className="group bg-[#171717] border border-[#242424] p-8 hover:border-[#D97745] transition-colors"
+            >
+              <Sliders className="w-8 h-8 text-[#D97745] mb-5" />
+              <h3 className="font-condensed text-3xl text-[#F4F1EA] group-hover:text-[#D97745] transition-colors">
+                INTERACTIVE MUSIC TOOLS
+              </h3>
+              <p className="text-sm text-[#A1A1AA] mt-3 leading-relaxed">
+                Fretboard interaktif 12 fret, Chord & Scale Explorer, Digital Metronome, Music Dictionary, & Quiz.
+              </p>
+              <span className="mt-6 inline-flex items-center gap-2 text-xs uppercase tracking-widest text-[#D8C9AA]">
+                Coba Tools <ArrowRight className="w-3.5 h-3.5" />
+              </span>
+            </Link>
+          </div>
+        </div>
+      </motion.section>
+
+      {/* 8 & 9. LATEST MUSIC NOTES & CONTACT */}
+      <motion.section {...fadeUp} className="py-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-8">
+          <div className="bg-[#171717] border border-[#242424] p-8 flex flex-col justify-between">
+            <div>
+              <div className="flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-[#D97745]">
+                <Disc3 className="w-4 h-4" />
+                04 / Latest Music Notes
+              </div>
+              <h3 className="font-condensed text-3xl sm:text-4xl text-[#F4F1EA] mt-3">
+                MUSIC JOURNAL & EDITORIAL NOTES
+              </h3>
+              <p className="text-sm text-[#A1A1AA] mt-3 leading-relaxed">
+                Catatan perjalanan bermusik, refleksi panggung live music, tips gitar, dan pembahasan teori musik
+                dengan gaya majalah musik independen.
               </p>
             </div>
-            <span className="inline-flex shrink-0 items-center gap-2 rounded-full bg-[#D6A85F] px-6 py-3 text-sm font-bold text-[#090909] transition group-hover:bg-[#e5be7e]">
-              Buka Interactive Tools
-              <ArrowRight className="h-4 w-4" />
-            </span>
-          </Link>
-        </div>
-      </section>
-
-      {/* SECTION: ABOUT THE CREATOR */}
-      <section className="border-t border-white/10 bg-[#0d0d0d]">
-        <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 py-20 sm:px-6 lg:grid-cols-12 lg:px-8">
-          <div className="lg:col-span-5">
-            <div className="relative mx-auto max-w-sm overflow-hidden rounded-3xl border border-[#D6A85F]/35 bg-[#171717]">
-              <img
-                src={CREATOR_PROFILE.photos.profile.src}
-                alt={CREATOR_PROFILE.photos.profile.alt}
-                className="aspect-[4/5] w-full object-cover object-top"
-              />
-            </div>
+            <Link
+              to="/journal"
+              className="mt-8 inline-flex items-center gap-2 text-xs uppercase tracking-widest text-[#D8C9AA] hover:text-[#D97745]"
+            >
+              Baca Music Journal <ArrowRight className="w-4 h-4" />
+            </Link>
           </div>
 
-          <div className="lg:col-span-7 space-y-5">
-            <span className="text-xs font-semibold uppercase tracking-[0.24em] text-[#D6A85F]">
-              ABOUT THE CREATOR
-            </span>
-            <h2 className="font-display text-3xl font-bold text-white sm:text-4xl">
-              {CREATOR_PROFILE.fullName}
-            </h2>
-            <p className="text-sm font-medium uppercase tracking-[0.16em] text-[#D6A85F]">
-              {CREATOR_PROFILE.position} · {CREATOR_PROFILE.school}
-            </p>
-            <p className="text-base leading-relaxed text-[#A1A1AA]">
-              {CREATOR_PROFILE.paragraphs[0]}
-            </p>
-            <p className="text-base leading-relaxed text-[#A1A1AA]">
-              {CREATOR_PROFILE.paragraphs[2]}
-            </p>
-
-            <div className="flex flex-wrap gap-2 pt-1">
-              {CREATOR_PROFILE.interests.map((interest) => (
-                <span
-                  key={interest}
-                  className="rounded-full border border-white/12 bg-[#171717] px-3.5 py-1.5 text-xs text-white/90"
-                >
-                  {interest}
-                </span>
-              ))}
+          <div className="bg-[#171717] border border-[#242424] p-8 flex flex-col justify-between">
+            <div>
+              <div className="flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-[#D97745]">
+                <Sparkles className="w-4 h-4" />
+                05 / Contact & Collaboration
+              </div>
+              <h3 className="font-condensed text-3xl sm:text-4xl text-[#F4F1EA] mt-3">
+                FROM THE STREETS, TO THE STAGE, TO THE CLASSROOM.
+              </h3>
+              <p className="text-sm text-[#A1A1AA] mt-3 leading-relaxed">
+                Terbuka untuk diskusi musik, kolaborasi live session, atau belajar gitar dan teori bersama.
+              </p>
             </div>
-
-            <div className="pt-3">
-              <Link
-                to="/about"
-                className="inline-flex items-center gap-2.5 rounded-full bg-white px-6 py-3 text-sm font-bold text-[#090909] transition hover:bg-[#D6A85F]"
-              >
-                Lihat Profil Lengkap &amp; Musical Journey
-                <ArrowRight className="h-4 w-4" />
-              </Link>
-            </div>
+            <Link
+              to="/contact"
+              className="mt-8 inline-flex items-center gap-2 px-5 py-3 bg-[#D97745] text-[#090909] font-semibold text-xs uppercase tracking-widest w-fit hover:bg-[#D8C9AA] transition-colors"
+            >
+              <Mail className="w-4 h-4" />
+              Hubungi Devano
+            </Link>
           </div>
         </div>
-      </section>
+      </motion.section>
     </div>
-  )
+  );
 }

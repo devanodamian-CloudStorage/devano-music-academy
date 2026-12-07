@@ -1,35 +1,45 @@
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
-import { ProgressProvider } from './context/ProgressContext'
-import { Layout } from './components/Layout'
-import { HomePage } from './pages/HomePage'
-import { AboutPage } from './pages/AboutPage'
-import { GuitarLessonsPage } from './pages/GuitarLessonsPage'
-import { MusicTheoryPage } from './pages/MusicTheoryPage'
-import { ChordLibraryPage } from './pages/ChordLibraryPage'
-import { InteractiveToolsPage } from './pages/InteractiveToolsPage'
-import { QuizAndProgressPage } from './pages/QuizAndProgressPage'
-import { ContactPage } from './pages/ContactPage'
+import { useEffect } from 'react';
+import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
+import Navbar from './components/Navbar';
+import Footer from './components/Footer';
+import HomePage from './pages/HomePage';
+import AboutPage from './pages/AboutPage';
+import JourneyPage from './pages/JourneyPage';
+import GuitarAcademyPage from './pages/GuitarAcademyPage';
+import MusicTheoryPage from './pages/MusicTheoryPage';
+import ToolsPage from './pages/ToolsPage';
+import JournalPage from './pages/JournalPage';
+import ContactPage from './pages/ContactPage';
 
-export function App() {
+function ScrollToTop() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, [pathname]);
+  return null;
+}
+
+export default function App() {
   return (
-    <ProgressProvider>
-      <BrowserRouter>
-        <Layout>
+    <BrowserRouter>
+      <ScrollToTop />
+      <div className="min-h-screen flex flex-col bg-[#090909] text-[#F4F1EA] relative">
+        <div className="film-grain" />
+        <Navbar />
+        <main className="flex-1">
           <Routes>
             <Route path="/" element={<HomePage />} />
             <Route path="/about" element={<AboutPage />} />
-            <Route path="/guitar" element={<GuitarLessonsPage />} />
-            <Route path="/theory" element={<MusicTheoryPage />} />
-            <Route path="/chords" element={<ChordLibraryPage />} />
-            <Route path="/tools" element={<InteractiveToolsPage />} />
-            <Route path="/quiz" element={<QuizAndProgressPage />} />
+            <Route path="/journey" element={<JourneyPage />} />
+            <Route path="/guitar-academy" element={<GuitarAcademyPage />} />
+            <Route path="/music-theory" element={<MusicTheoryPage />} />
+            <Route path="/tools" element={<ToolsPage />} />
+            <Route path="/journal" element={<JournalPage />} />
             <Route path="/contact" element={<ContactPage />} />
-            <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
-        </Layout>
-      </BrowserRouter>
-    </ProgressProvider>
-  )
+        </main>
+        <Footer />
+      </div>
+    </BrowserRouter>
+  );
 }
-
-export default App

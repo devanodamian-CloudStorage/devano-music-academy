@@ -1,106 +1,59 @@
-import React from 'react'
-import { Link } from 'react-router-dom'
-import { Music2 } from 'lucide-react'
-import { BRAND_IDENTITY } from '../data/brand'
+import { Link } from 'react-router-dom';
+import SoundWave from './SoundWave';
 
-export const Footer: React.FC = () => {
+export default function Footer() {
   return (
-    <footer className="border-t border-white/10 bg-[#090909] text-white">
-      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
-        <div className="grid gap-10 md:grid-cols-12">
-          {/* Brand Column */}
+    <footer className="bg-[#090909] border-t border-[#242424] pt-16 pb-10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-[#242424]">
           <div className="md:col-span-5 space-y-4">
-            <div className="flex items-center gap-3">
-              <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#D6A85F]/40 bg-[#171717] text-[#D6A85F]">
-                <Music2 className="h-5 w-5" />
-              </span>
-              <div>
-                <h3 className="font-display text-base font-bold tracking-[0.14em] text-white">
-                  {BRAND_IDENTITY.name}
-                </h3>
-                <p className="text-xs text-[#A1A1AA]">
-                  Created and Developed by {BRAND_IDENTITY.founder}.
-                </p>
-              </div>
+            <div className="font-condensed text-3xl tracking-wider text-[#F4F1EA]">
+              DEVANO MUSIC ACADEMY
             </div>
-            <p className="font-editorial text-xl italic text-[#D6A85F]">
-              {BRAND_IDENTITY.footerQuote}
+            <p className="font-serif italic text-xl text-[#D8C9AA]">
+              "Music is not only played. It is understood."
             </p>
-            <p className="max-w-md text-sm leading-relaxed text-[#A1A1AA]">
-              {BRAND_IDENTITY.brandDescription}
+            <p className="text-sm text-[#A1A1AA] max-w-md leading-relaxed">
+              Created and Developed by Devano Damian Herdy. Platform edukasi gitar, teori musik, dan
+              dokumentasi perjalanan musisi independen.
             </p>
+            <div className="pt-2">
+              <SoundWave />
+            </div>
           </div>
 
-          {/* Navigation Links */}
           <div className="md:col-span-3 space-y-3">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#D6A85F]">
-              Kurikulum
-            </p>
+            <h4 className="text-xs uppercase tracking-[0.2em] text-[#D97745] font-semibold">
+              Navigation
+            </h4>
             <ul className="space-y-2 text-sm text-[#A1A1AA]">
-              <li>
-                <Link to="/guitar" className="transition hover:text-white">
-                  Guitar Lessons (5 Modules)
-                </Link>
-              </li>
-              <li>
-                <Link to="/theory" className="transition hover:text-white">
-                  Music Theory (6 Modules)
-                </Link>
-              </li>
-              <li>
-                <Link to="/chords" className="transition hover:text-white">
-                  Chord Library
-                </Link>
-              </li>
-              <li>
-                <Link to="/quiz" className="transition hover:text-white">
-                  Music Quiz & Progress
-                </Link>
-              </li>
+              <li><Link to="/" className="hover:text-[#F4F1EA] transition-colors">Home</Link></li>
+              <li><Link to="/about" className="hover:text-[#F4F1EA] transition-colors">About Devano</Link></li>
+              <li><Link to="/journey" className="hover:text-[#F4F1EA] transition-colors">Musical Journey</Link></li>
+              <li><Link to="/journal" className="hover:text-[#F4F1EA] transition-colors">Music Journal</Link></li>
             </ul>
           </div>
 
           <div className="md:col-span-4 space-y-3">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#D6A85F]">
-              Eksplorasi & Profil
-            </p>
+            <h4 className="text-xs uppercase tracking-[0.2em] text-[#D97745] font-semibold">
+              Academy & Tools
+            </h4>
             <ul className="space-y-2 text-sm text-[#A1A1AA]">
-              <li>
-                <Link to="/about" className="transition hover:text-white">
-                  About Devano & My Musical Journey
-                </Link>
-              </li>
-              <li>
-                <Link to="/tools?tab=fretboard" className="transition hover:text-white">
-                  Interactive Guitar Fretboard
-                </Link>
-              </li>
-              <li>
-                <Link to="/tools?tab=chord-explorer" className="transition hover:text-white">
-                  Chord & Scale Explorer
-                </Link>
-              </li>
-              <li>
-                <Link to="/tools?tab=metronome" className="transition hover:text-white">
-                  Digital Metronome & Dictionary
-                </Link>
-              </li>
-              <li>
-                <Link to="/contact" className="transition hover:text-white">
-                  Contact Founder
-                </Link>
-              </li>
+              <li><Link to="/guitar-academy" className="hover:text-[#F4F1EA] transition-colors">Guitar Learning Center</Link></li>
+              <li><Link to="/music-theory" className="hover:text-[#F4F1EA] transition-colors">Music Theory Academy</Link></li>
+              <li><Link to="/tools" className="hover:text-[#F4F1EA] transition-colors">Interactive Music Tools</Link></li>
+              <li><Link to="/contact" className="hover:text-[#F4F1EA] transition-colors">Contact & Collaboration</Link></li>
             </ul>
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-8 text-xs text-[#A1A1AA] sm:flex-row sm:items-center">
-          <p>{BRAND_IDENTITY.copyright}</p>
-          <p className="tracking-wide text-white/60">
-            Guitar Education · Music Theory · Interactive Studio Tools
-          </p>
+        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#A1A1AA]">
+          <div>Copyright &copy; 2026 Devano Damian Herdy. All Rights Reserved.</div>
+          <div className="uppercase tracking-[0.2em] text-[10px] text-[#D8C9AA]">
+            SMK Telkom Malang &bull; X TKJ 2
+          </div>
         </div>
       </div>
     </footer>
-  )
+  );
 }
