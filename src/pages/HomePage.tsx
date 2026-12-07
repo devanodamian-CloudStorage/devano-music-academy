@@ -1,7 +1,6 @@
-import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ArrowRight, Upload, Guitar, BookOpen, Sliders, Disc3, Mail, Sparkles } from 'lucide-react';
+import { ArrowRight, Guitar, BookOpen, Sliders, Disc3, Mail, Sparkles } from 'lucide-react';
 import SoundWave from '../components/SoundWave';
 
 const fadeUp = {
@@ -12,25 +11,6 @@ const fadeUp = {
 };
 
 export default function HomePage() {
-  const [heroPhoto, setHeroPhoto] = useState<string | null>(null);
-
-  useEffect(() => {
-    const saved = localStorage.getItem('devano_hero_photo');
-    if (saved) setHeroPhoto(saved);
-  }, []);
-
-  const handlePhotoUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = () => {
-      const result = reader.result as string;
-      setHeroPhoto(result);
-      localStorage.setItem('devano_hero_photo', result);
-    };
-    reader.readAsDataURL(file);
-  };
-
   return (
     <div className="overflow-hidden">
       {/* 1. HERO INTRODUCTION */}
@@ -88,48 +68,12 @@ export default function HomePage() {
               className="lg:col-span-5"
             >
               <div className="relative bg-[#171717] border border-[#242424] p-3">
-                <div className="aspect-[4/5] bg-[#090909] border border-[#242424] relative overflow-hidden flex flex-col items-center justify-center text-center">
-                  {heroPhoto ? (
-                    <img
-                      src={heroPhoto}
-                      alt="Devano Damian Herdy"
-                      className="w-full h-full object-cover grayscale contrast-125 hover:grayscale-0 transition-all duration-700"
-                    />
-                  ) : (
-                    <div className="p-8 space-y-4">
-                      <div className="w-16 h-16 mx-auto rounded-full bg-[#171717] border border-[#242424] flex items-center justify-center">
-                        <Upload className="w-6 h-6 text-[#D97745]" />
-                      </div>
-                      <div className="font-condensed text-2xl tracking-wider text-[#F4F1EA]">
-                        DEVANO DAMIAN HERDY
-                      </div>
-                      <p className="text-xs text-[#A1A1AA] max-w-xs mx-auto leading-relaxed">
-                        Unggah foto asli Devano untuk melengkapi komposisi editorial hero section.
-                        Foto tersimpan otomatis di browser Anda.
-                      </p>
-                      <label className="inline-block cursor-pointer px-4 py-2 bg-[#242424] hover:bg-[#D97745] hover:text-[#090909] text-xs uppercase tracking-widest transition-colors">
-                        Upload Foto Devano
-                        <input
-                          type="file"
-                          accept="image/*"
-                          onChange={handlePhotoUpload}
-                          className="hidden"
-                        />
-                      </label>
-                    </div>
-                  )}
-
-                  {heroPhoto && (
-                    <label className="absolute bottom-3 right-3 cursor-pointer px-3 py-1.5 bg-[#090909]/85 border border-[#242424] text-[10px] uppercase tracking-widest text-[#F4F1EA] hover:border-[#D97745]">
-                      Ganti Foto
-                      <input
-                        type="file"
-                        accept="image/*"
-                        onChange={handlePhotoUpload}
-                        className="hidden"
-                      />
-                    </label>
-                  )}
+                <div className="aspect-[4/5] bg-[#090909] border border-[#242424] relative overflow-hidden">
+                  <img
+                    src="/devano-hero.jpg"
+                    alt="Devano Damian Herdy"
+                    className="w-full h-full object-cover grayscale contrast-125 hover:grayscale-0 transition-all duration-700"
+                  />
                 </div>
                 <div className="pt-3 flex items-center justify-between text-[10px] uppercase tracking-[0.2em] text-[#A1A1AA]">
                   <span>SMK TELKOM MALANG &bull; X TKJ 2</span>
