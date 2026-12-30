@@ -65,11 +65,11 @@ export const InteractiveToolsPage: React.FC = () => {
 
   return (
     <div className="studio-grid-bg min-h-screen">
-      <section className="border-b border-white/10 bg-[#0c0c0c]/90">
+      <section className="border-b border-white/10 bg-[#0d0d12]/90">
         <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
           <div className="max-w-2xl space-y-3">
-            <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.24em] text-[#D6A85F]">
-              <Sliders className="h-4 w-4" />
+            <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.24em] text-[#C4B5FD]">
+              <Sliders className="h-4 w-4 text-[#8B5CF6]" />
               INTERACTIVE MUSIC TOOLS
             </span>
             <h1 className="font-display text-3xl font-bold text-white sm:text-5xl">
@@ -91,13 +91,13 @@ export const InteractiveToolsPage: React.FC = () => {
                   onClick={() => handleTabChange(tab.id)}
                   className={`flex flex-col justify-between rounded-2xl border p-4 text-left transition cursor-pointer ${
                     isSelected
-                      ? 'border-[#D6A85F] bg-[#171717] shadow-lg shadow-[#D6A85F]/10'
-                      : 'border-white/10 bg-[#111111] hover:border-white/25 hover:bg-[#151515]'
+                      ? 'border-[#8B5CF6] bg-[#1a1a24] shadow-lg shadow-[#8B5CF6]/15'
+                      : 'border-white/10 bg-[#121217] hover:border-white/25'
                   }`}
                 >
                   <Icon
                     className={`h-5 w-5 ${
-                      isSelected ? 'text-[#D6A85F]' : 'text-[#A1A1AA]'
+                      isSelected ? 'text-[#C4B5FD]' : 'text-[#A1A1AA]'
                     }`}
                   />
                   <div className="mt-3">
@@ -123,3 +123,5 @@ export const InteractiveToolsPage: React.FC = () => {
     </div>
   )
 }
+
+export default InteractiveToolsPage

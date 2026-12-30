@@ -1,25 +1,25 @@
 @import "tailwindcss";
 
 @theme {
-  --color-deep-black: #090909;
-  --color-asphalt: #171717;
-  --color-charcoal: #242424;
-  --color-off-white: #F4F1EA;
-  --color-muted-gray: #A1A1AA;
-  --color-vintage-orange: #D97745;
-  --color-warm-cream: #D8C9AA;
+  --color-deep-black: #07070A;
+  --color-charcoal: #121218;
+  --color-surface: #181822;
+  --color-border-dark: #262636;
+  --color-electric-purple: #8B5CF6;
+  --color-soft-lavender: #C4B5FD;
+  --color-off-white: #F8FAFC;
+  --color-light-gray: #94A3B8;
 
   --font-display: "Space Grotesk", sans-serif;
   --font-sans: "Inter", sans-serif;
-  --font-condensed: "Bebas Neue", sans-serif;
   --font-serif: "Instrument Serif", Georgia, serif;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: #090909;
-    color: #F4F1EA;
+    background-color: #07070A;
+    color: #F8FAFC;
     font-family: "Inter", sans-serif;
   }
 
@@ -28,27 +28,20 @@
   }
 }
 
-/* Analog Film Grain Overlay */
-.film-grain {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 50;
-  opacity: 0.045;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+.purple-glow {
+  box-shadow: 0 0 40px -12px rgba(139, 92, 246, 0.28);
 }
 
-/* Custom Scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #090909;
+  background: #07070A;
 }
 ::-webkit-scrollbar-thumb {
-  background: #242424;
+  background: #262636;
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #D97745;
+  background: #8B5CF6;
 }

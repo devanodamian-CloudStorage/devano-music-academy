@@ -37,7 +37,7 @@ export const MusicDictionaryTool: React.FC = () => {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Cari istilah musik (mis. Arpeggio, Cadence, Enharmonic, Timbre)..."
-            className="w-full rounded-xl border border-white/10 bg-[#090909] py-2.5 pl-10 pr-4 text-sm text-white placeholder-[#71717a] focus:border-[#D6A85F] focus:outline-none"
+            className="w-full rounded-xl border border-white/10 bg-[#090909] py-2.5 pl-10 pr-4 text-sm text-white placeholder-[#71717a] focus:border-[#8B5CF6] focus:outline-none"
           />
         </div>
 
@@ -49,7 +49,7 @@ export const MusicDictionaryTool: React.FC = () => {
               onClick={() => setCategory(cat)}
               className={`rounded-full border px-3.5 py-1.5 text-xs font-medium transition cursor-pointer ${
                 category === cat
-                  ? 'border-[#D6A85F] bg-[#D6A85F]/15 text-[#D6A85F]'
+                  ? 'border-[#8B5CF6] bg-[#8B5CF6]/15 text-[#8B5CF6]'
                   : 'border-white/10 bg-[#171717] text-[#A1A1AA] hover:text-white'
               }`}
             >
@@ -77,10 +77,10 @@ export const MusicDictionaryTool: React.FC = () => {
           {results.map((item) => (
             <div
               key={item.id}
-              className="flex flex-col justify-between rounded-2xl border border-white/10 bg-[#121212] p-5 transition hover:border-[#D6A85F]/45"
+              className="flex flex-col justify-between rounded-2xl border border-white/10 bg-[#121212] p-5 transition hover:border-[#8B5CF6]/45"
             >
               <div>
-                <span className="inline-block rounded-full bg-[#D6A85F]/12 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[#D6A85F]">
+                <span className="inline-block rounded-full bg-[#8B5CF6]/12 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[#8B5CF6]">
                   {item.category}
                 </span>
                 <h3 className="mt-2.5 font-display text-lg font-bold text-white">
@@ -92,7 +92,7 @@ export const MusicDictionaryTool: React.FC = () => {
               </div>
               {item.example && (
                 <p className="mt-3 border-t border-white/8 pt-2.5 text-xs text-white/75">
-                  <strong className="text-[#D6A85F]">Contoh: </strong>
+                  <strong className="text-[#8B5CF6]">Contoh: </strong>
                   {item.example}
                 </p>
               )}

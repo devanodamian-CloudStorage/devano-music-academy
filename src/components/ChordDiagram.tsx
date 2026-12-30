@@ -34,7 +34,7 @@ export const ChordDiagram: React.FC<ChordDiagramProps> = ({
   }
 
   return (
-    <div className="group flex flex-col items-center rounded-2xl border border-white/10 bg-[#121212] p-4 transition-all duration-300 hover:border-[#D6A85F]/45 hover:bg-[#171717]">
+    <div className="group flex flex-col items-center rounded-2xl border border-white/10 bg-[#141418] p-4 transition-all duration-300 hover:border-[#8B5CF6]/55 hover:bg-[#191922]">
       <div className="mb-2 flex w-full items-center justify-between gap-2">
         <div>
           <span className="font-display text-xl font-bold text-white">{chord.symbol}</span>
@@ -44,7 +44,7 @@ export const ChordDiagram: React.FC<ChordDiagramProps> = ({
           type="button"
           onClick={handlePlay}
           title={`Dengarkan suara ${chord.name}`}
-          className="inline-flex items-center gap-1.5 rounded-full border border-[#D6A85F]/35 bg-[#D6A85F]/10 px-3 py-1 text-xs font-medium text-[#D6A85F] transition hover:bg-[#D6A85F] hover:text-[#090909] cursor-pointer"
+          className="inline-flex items-center gap-1.5 rounded-full border border-[#8B5CF6]/40 bg-[#8B5CF6]/15 px-3 py-1 text-xs font-medium text-[#C4B5FD] transition hover:bg-[#8B5CF6] hover:text-white cursor-pointer"
         >
           <Volume2 className="h-3.5 w-3.5" />
           Play
@@ -62,7 +62,7 @@ export const ChordDiagram: React.FC<ChordDiagramProps> = ({
             x={padX - 10}
             y={padTop + fretGap * 0.65}
             textAnchor="end"
-            className="fill-[#D6A85F] text-[11px] font-semibold"
+            className="fill-[#C4B5FD] text-[11px] font-semibold"
           >
             {startFret}fr
           </text>
@@ -74,7 +74,7 @@ export const ChordDiagram: React.FC<ChordDiagramProps> = ({
           y1={padTop}
           x2={padX + gridWidth}
           y2={padTop}
-          stroke={startFret === 1 ? '#D6A85F' : '#52525B'}
+          stroke={startFret === 1 ? '#C4B5FD' : '#52525B'}
           strokeWidth={startFret === 1 ? 4.5 : 1.5}
           strokeLinecap="round"
         />
@@ -89,7 +89,7 @@ export const ChordDiagram: React.FC<ChordDiagramProps> = ({
               y1={y}
               x2={padX + gridWidth}
               y2={y}
-              stroke="#2E2E34"
+              stroke="#2E2E3A"
               strokeWidth={1.25}
             />
           )
@@ -127,7 +127,7 @@ export const ChordDiagram: React.FC<ChordDiagramProps> = ({
                 y1={y}
                 x2={x2}
                 y2={y}
-                stroke="#D6A85F"
+                stroke="#8B5CF6"
                 strokeWidth={compact ? 11 : 13}
                 strokeLinecap="round"
                 opacity={0.92}
@@ -160,7 +160,7 @@ export const ChordDiagram: React.FC<ChordDiagramProps> = ({
                 cy={padTop - 13}
                 r={4.2}
                 fill="none"
-                stroke="#D6A85F"
+                stroke="#C4B5FD"
                 strokeWidth={1.6}
               />
             )
@@ -177,7 +177,7 @@ export const ChordDiagram: React.FC<ChordDiagramProps> = ({
                 cx={x}
                 cy={y}
                 r={compact ? 7 : 8.5}
-                fill="#D6A85F"
+                fill="#8B5CF6"
                 stroke="#090909"
                 strokeWidth={1.5}
               />
@@ -186,7 +186,7 @@ export const ChordDiagram: React.FC<ChordDiagramProps> = ({
                   x={x}
                   y={y + 3.5}
                   textAnchor="middle"
-                  className="fill-[#090909] text-[10px] font-bold"
+                  className="fill-white text-[10px] font-bold"
                 >
                   {fingerNum}
                 </text>
@@ -214,7 +214,7 @@ export const ChordDiagram: React.FC<ChordDiagramProps> = ({
           <span className="text-[#A1A1AA]">
             Nada: <strong className="text-white">{chord.notes.join(' · ')}</strong>
           </span>
-          <span className="rounded bg-white/5 px-2 py-0.5 text-[11px] text-[#D6A85F]">
+          <span className="rounded bg-[#8B5CF6]/15 px-2 py-0.5 text-[11px] text-[#C4B5FD]">
             {chord.formula}
           </span>
         </div>

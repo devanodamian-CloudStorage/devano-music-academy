@@ -34,10 +34,10 @@ export const InteractiveFretboardTool: React.FC = () => {
     <div className="space-y-6">
       {/* Control & Selected Note Inspector */}
       <div className="grid gap-4 lg:grid-cols-12">
-        <div className="rounded-2xl border border-[#D6A85F]/35 bg-[#121212] p-5 lg:col-span-8">
+        <div className="rounded-2xl border border-[#8B5CF6]/35 bg-[#121212] p-5 lg:col-span-8">
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div>
-              <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#D6A85F]">
+              <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#8B5CF6]">
                 Nada Dipilih
               </span>
               <div className="mt-1 flex items-baseline gap-3">
@@ -56,7 +56,7 @@ export const InteractiveFretboardTool: React.FC = () => {
                   {selectedCell.fret === 0 ? 'Open String (Fret 0)' : `Fret ${selectedCell.fret}`}
                 </strong>
               </p>
-              <p className="mt-1 text-sm text-[#D6A85F]">
+              <p className="mt-1 text-sm text-[#8B5CF6]">
                 Hubungan dengan Standard Tuning: <strong>{tuningRelation}</strong>
               </p>
             </div>
@@ -64,7 +64,7 @@ export const InteractiveFretboardTool: React.FC = () => {
             <button
               type="button"
               onClick={() => audioEngine.playGuitarNote(selectedInfo.frequency, 1.8)}
-              className="inline-flex items-center gap-2 rounded-full bg-[#D6A85F] px-5 py-2.5 text-xs font-bold text-[#090909] transition hover:bg-[#e5be7e] cursor-pointer"
+              className="inline-flex items-center gap-2 rounded-full bg-[#8B5CF6] px-5 py-2.5 text-xs font-bold text-[#090909] transition hover:bg-[#A78BFA] cursor-pointer"
             >
               <Volume2 className="h-4 w-4" />
               Bunyikan Nada
@@ -73,18 +73,18 @@ export const InteractiveFretboardTool: React.FC = () => {
         </div>
 
         <div className="flex flex-col justify-between gap-3 rounded-2xl border border-white/10 bg-[#121212] p-5 lg:col-span-4">
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#D6A85F]">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#8B5CF6]">
             Opsi Tampilan Fretboard
           </p>
           <div className="space-y-2">
             <button
               type="button"
               onClick={() => setShowAllNoteNames((v) => !v)}
-              className="flex w-full items-center justify-between rounded-xl border border-white/10 bg-[#171717] px-3.5 py-2 text-xs text-white transition hover:border-[#D6A85F]/50 cursor-pointer"
+              className="flex w-full items-center justify-between rounded-xl border border-white/10 bg-[#171717] px-3.5 py-2 text-xs text-white transition hover:border-[#8B5CF6]/50 cursor-pointer"
             >
               <span>Tampilkan Nama Semua Nada</span>
               {showAllNoteNames ? (
-                <Eye className="h-4 w-4 text-[#D6A85F]" />
+                <Eye className="h-4 w-4 text-[#8B5CF6]" />
               ) : (
                 <EyeOff className="h-4 w-4 text-[#A1A1AA]" />
               )}
@@ -92,12 +92,12 @@ export const InteractiveFretboardTool: React.FC = () => {
             <button
               type="button"
               onClick={() => setHighlightSameNote((v) => !v)}
-              className="flex w-full items-center justify-between rounded-xl border border-white/10 bg-[#171717] px-3.5 py-2 text-xs text-white transition hover:border-[#D6A85F]/50 cursor-pointer"
+              className="flex w-full items-center justify-between rounded-xl border border-white/10 bg-[#171717] px-3.5 py-2 text-xs text-white transition hover:border-[#8B5CF6]/50 cursor-pointer"
             >
               <span>Sorot Nada Sama di Seluruh Neck</span>
               <span
                 className={`h-2.5 w-2.5 rounded-full ${
-                  highlightSameNote ? 'bg-[#D6A85F]' : 'bg-white/20'
+                  highlightSameNote ? 'bg-[#8B5CF6]' : 'bg-white/20'
                 }`}
               />
             </button>
@@ -110,11 +110,11 @@ export const InteractiveFretboardTool: React.FC = () => {
         <div className="min-w-[820px]">
           {/* Fret Numbers Header */}
           <div className="mb-2 grid grid-cols-[90px_repeat(15,minmax(0,1fr))] items-center text-center text-[11px] font-semibold text-[#A1A1AA]">
-            <span className="text-left pl-1 text-[#D6A85F]">Senar</span>
+            <span className="text-left pl-1 text-[#8B5CF6]">Senar</span>
             {Array.from({ length: FRET_COUNT }).map((_, fret) => (
               <span
                 key={`hdr-${fret}`}
-                className={FRET_MARKERS.has(fret) ? 'text-[#D6A85F] font-bold' : ''}
+                className={FRET_MARKERS.has(fret) ? 'text-[#8B5CF6] font-bold' : ''}
               >
                 {fret === 0 ? 'Open' : fret}
               </span>
@@ -130,7 +130,7 @@ export const InteractiveFretboardTool: React.FC = () => {
               >
                 {/* String Label */}
                 <div className="z-10 flex items-center gap-2 px-3 py-2.5 text-xs font-semibold text-white">
-                  <span className="inline-flex h-5 w-5 items-center justify-center rounded bg-[#27272a] text-[10px] text-[#D6A85F]">
+                  <span className="inline-flex h-5 w-5 items-center justify-center rounded bg-[#27272a] text-[10px] text-[#8B5CF6]">
                     {str.stringNumber}
                   </span>
                   <span>{str.noteName}{str.octave}</span>
@@ -160,16 +160,16 @@ export const InteractiveFretboardTool: React.FC = () => {
                       title={`Senar ${str.stringNumber} Fret ${fret}: ${info.fullName}`}
                       className={`relative z-10 flex h-10 items-center justify-center border-r cursor-pointer transition ${
                         fret === 0
-                          ? 'border-r-[4px] border-r-[#D6A85F]/75 bg-black/25'
+                          ? 'border-r-[4px] border-r-[#8B5CF6]/75 bg-black/25'
                           : 'border-r-white/15 hover:bg-white/5'
                       }`}
                     >
                       <span
                         className={`flex h-7 min-w-[28px] items-center justify-center rounded-full px-1.5 text-[11px] font-bold transition ${
                           isExactSelected
-                            ? 'scale-110 bg-[#D6A85F] text-[#090909] shadow-lg shadow-[#D6A85F]/40'
+                            ? 'scale-110 bg-[#8B5CF6] text-white shadow-lg shadow-[#8B5CF6]/40'
                             : isSamePitchClass
-                              ? 'border border-[#D6A85F] bg-[#D6A85F]/20 text-[#D6A85F]'
+                              ? 'border border-[#8B5CF6] bg-[#8B5CF6]/20 text-[#8B5CF6]'
                               : showAllNoteNames
                                 ? 'bg-[#121212]/90 text-white/85 hover:bg-[#27272a]'
                                 : 'bg-transparent text-transparent hover:bg-white/15 hover:text-white'
@@ -191,8 +191,8 @@ export const InteractiveFretboardTool: React.FC = () => {
               <div key={`dot-${fret}`} className="flex justify-center gap-1">
                 {fret === 12 ? (
                   <>
-                    <span className="h-2 w-2 rounded-full bg-[#D6A85F]/70" />
-                    <span className="h-2 w-2 rounded-full bg-[#D6A85F]/70" />
+                    <span className="h-2 w-2 rounded-full bg-[#8B5CF6]/70" />
+                    <span className="h-2 w-2 rounded-full bg-[#8B5CF6]/70" />
                   </>
                 ) : FRET_MARKERS.has(fret) ? (
                   <span className="h-2 w-2 rounded-full bg-white/30" />
@@ -205,7 +205,7 @@ export const InteractiveFretboardTool: React.FC = () => {
 
       {/* Reference relationship to all 6 open strings */}
       <div className="rounded-2xl border border-white/10 bg-[#121212] p-5">
-        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#D6A85F]">
+        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#8B5CF6]">
           Posisi Nada “{selectedInfo.note}” pada Standard Tuning Open Strings
         </p>
         <div className="mt-3 grid gap-2.5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6">

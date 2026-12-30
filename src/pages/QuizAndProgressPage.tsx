@@ -14,8 +14,7 @@ import {
   QUIZ_QUESTIONS,
   type QuizCategory,
 } from '../data/quizData'
-import { GUITAR_MODULES } from '../data/guitarLessons'
-import { MUSIC_THEORY_MODULES } from '../data/musicTheory'
+import { LEARN_CATEGORIES } from '../data/learnCurriculum'
 import { useProgress } from '../context/ProgressContext'
 
 export const QuizAndProgressPage: React.FC = () => {
@@ -29,10 +28,6 @@ export const QuizAndProgressPage: React.FC = () => {
     remainingCount,
     totalLessonsCount,
     overallPercentage,
-    guitarCompletedCount,
-    guitarTotalCount,
-    theoryCompletedCount,
-    theoryTotalCount,
     isLessonCompleted,
     toggleLesson,
     quizHistory,
@@ -79,23 +74,14 @@ export const QuizAndProgressPage: React.FC = () => {
   }
 
   const allCurriculumItems = useMemo(() => {
-    const g = GUITAR_MODULES.flatMap((m) =>
-      m.topics.map((t) => ({
-        id: t.id,
-        group: `Guitar · ${m.number}`,
-        title: t.title,
-        to: `/guitar?module=${m.id}#${t.id}`,
+    return LEARN_CATEGORIES.flatMap((cat) =>
+      cat.lessons.map((l) => ({
+        id: l.id,
+        group: `${cat.code}. ${cat.title}`,
+        title: l.title,
+        to: `/learn/${cat.id}/${l.id}`,
       })),
     )
-    const t = MUSIC_THEORY_MODULES.flatMap((m) =>
-      m.topics.map((topic) => ({
-        id: topic.id,
-        group: `Theory · ${m.number}`,
-        title: topic.title,
-        to: `/theory?module=${m.id}#${topic.id}`,
-      })),
-    )
-    return [...g, ...t]
   }, [])
 
   const completedTopics = allCurriculumItems.filter((item) => isLessonCompleted(item.id))
@@ -107,7 +93,7 @@ export const QuizAndProgressPage: React.FC = () => {
       <section className="border-b border-white/10 bg-[#0c0c0c]/90">
         <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
           <div className="max-w-2xl space-y-3">
-            <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.24em] text-[#D6A85F]">
+            <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.24em] text-[#8B5CF6]">
               <HelpCircle className="h-4 w-4" />
               MUSIC QUIZ &amp; LEARNING PROGRESS
             </span>
@@ -127,7 +113,7 @@ export const QuizAndProgressPage: React.FC = () => {
           {/* Left: Category Picker */}
           <div className="space-y-4 lg:col-span-4">
             <div className="rounded-3xl border border-white/10 bg-[#121212] p-5">
-              <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-[#D6A85F]">
+              <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-[#8B5CF6]">
                 Pilih Modul Kuis
               </p>
               <div className="space-y-2">
@@ -144,7 +130,7 @@ export const QuizAndProgressPage: React.FC = () => {
                       onClick={() => handleSelectCategory(cat.id)}
                       className={`w-full rounded-2xl border p-4 text-left transition cursor-pointer ${
                         active
-                          ? 'border-[#D6A85F] bg-[#171717]'
+                          ? 'border-[#8B5CF6] bg-[#171717]'
                           : 'border-white/8 bg-[#0d0d0d] hover:border-white/25'
                       }`}
                     >
@@ -152,7 +138,7 @@ export const QuizAndProgressPage: React.FC = () => {
                         <span className="font-display text-sm font-bold text-white">
                           {cat.label}
                         </span>
-                        <span className="rounded-full bg-[#D6A85F]/15 px-2.5 py-0.5 text-[11px] font-semibold text-[#D6A85F]">
+                        <span className="rounded-full bg-[#8B5CF6]/15 px-2.5 py-0.5 text-[11px] font-semibold text-[#8B5CF6]">
                           {qCount} soal
                         </span>
                       </div>
@@ -167,10 +153,10 @@ export const QuizAndProgressPage: React.FC = () => {
           {/* Right: Active Questions + Result */}
           <div className="space-y-6 lg:col-span-8">
             {submitted && (
-              <div className="rounded-3xl border border-[#D6A85F] bg-gradient-to-br from-[#171717] to-[#111111] p-7">
+              <div className="rounded-3xl border border-[#8B5CF6] bg-gradient-to-br from-[#171717] to-[#111111] p-7">
                 <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
                   <div>
-                    <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-[#D6A85F]">
+                    <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-[#8B5CF6]">
                       <Award className="h-4 w-4" />
                       Hasil Evaluasi — {activeCatMeta.label}
                     </span>
@@ -194,7 +180,7 @@ export const QuizAndProgressPage: React.FC = () => {
                   <button
                     type="button"
                     onClick={handleResetQuiz}
-                    className="inline-flex shrink-0 items-center gap-2 rounded-full bg-[#D6A85F] px-6 py-3 text-sm font-bold text-[#090909] transition hover:bg-[#e5be7e] cursor-pointer"
+                    className="inline-flex shrink-0 items-center gap-2 rounded-full bg-[#8B5CF6] px-6 py-3 text-sm font-bold text-[#090909] transition hover:bg-[#A78BFA] cursor-pointer"
                   >
                     <RotateCcw className="h-4 w-4" />
                     Ulangi Kuis
@@ -214,7 +200,7 @@ export const QuizAndProgressPage: React.FC = () => {
                     className="rounded-3xl border border-white/10 bg-[#121212] p-6"
                   >
                     <div className="flex items-center justify-between gap-2 text-xs">
-                      <span className="font-semibold uppercase tracking-[0.18em] text-[#D6A85F]">
+                      <span className="font-semibold uppercase tracking-[0.18em] text-[#8B5CF6]">
                         Pertanyaan {idx + 1} · {q.moduleLabel}
                       </span>
                       {submitted && (
@@ -240,10 +226,10 @@ export const QuizAndProgressPage: React.FC = () => {
                         const isAnswer = optIdx === q.correctIndex
 
                         let btnClass =
-                          'border-white/10 bg-[#0d0d0d] text-white/90 hover:border-[#D6A85F]/50'
+                          'border-white/10 bg-[#0d0d0d] text-white/90 hover:border-[#8B5CF6]/50'
                         if (!submitted && isPicked) {
                           btnClass =
-                            'border-[#D6A85F] bg-[#D6A85F]/15 text-white'
+                            'border-[#8B5CF6] bg-[#8B5CF6]/15 text-white'
                         } else if (submitted) {
                           if (isAnswer) {
                             btnClass =
@@ -269,7 +255,7 @@ export const QuizAndProgressPage: React.FC = () => {
                             <span
                               className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border text-xs font-bold ${
                                 isPicked
-                                  ? 'border-[#D6A85F] bg-[#D6A85F] text-[#090909]'
+                                  ? 'border-[#8B5CF6] bg-[#8B5CF6] text-white'
                                   : 'border-white/20 text-[#A1A1AA]'
                               }`}
                             >
@@ -282,8 +268,8 @@ export const QuizAndProgressPage: React.FC = () => {
                     </div>
 
                     {submitted && (
-                      <div className="mt-4 rounded-2xl border border-[#D6A85F]/25 bg-[#171717] p-4 text-xs leading-relaxed text-white/90">
-                        <strong className="text-[#D6A85F]">Pembahasan Jawaban: </strong>
+                      <div className="mt-4 rounded-2xl border border-[#8B5CF6]/25 bg-[#171717] p-4 text-xs leading-relaxed text-white/90">
+                        <strong className="text-[#8B5CF6]">Pembahasan Jawaban: </strong>
                         {q.explanation}
                       </div>
                     )}
@@ -306,7 +292,7 @@ export const QuizAndProgressPage: React.FC = () => {
                   type="button"
                   onClick={handleSubmitQuiz}
                   disabled={answeredCount === 0}
-                  className="inline-flex items-center gap-2 rounded-full bg-[#D6A85F] px-7 py-3 text-sm font-bold text-[#090909] transition hover:bg-[#e5be7e] disabled:cursor-not-allowed disabled:opacity-45 cursor-pointer"
+                  className="inline-flex items-center gap-2 rounded-full bg-[#8B5CF6] px-7 py-3 text-sm font-bold text-white transition hover:bg-[#7C3AED] disabled:cursor-not-allowed disabled:opacity-45 cursor-pointer"
                 >
                   Selesai &amp; Lihat Skor
                 </button>
@@ -324,7 +310,7 @@ export const QuizAndProgressPage: React.FC = () => {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-10">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
-              <span className="text-xs font-semibold uppercase tracking-[0.24em] text-[#D6A85F]">
+              <span className="text-xs font-semibold uppercase tracking-[0.24em] text-[#8B5CF6]">
                 LEARNING PROGRESS SYSTEM
               </span>
               <h2 className="mt-1 font-display text-3xl font-bold text-white">
@@ -347,16 +333,16 @@ export const QuizAndProgressPage: React.FC = () => {
 
           {/* Summary KPI Cards */}
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <div className="rounded-2xl border border-[#D6A85F]/35 bg-[#121212] p-5">
+            <div className="rounded-2xl border border-[#8B5CF6]/35 bg-[#121212] p-5">
               <p className="text-xs uppercase tracking-[0.16em] text-[#A1A1AA]">
                 Persentase Perkembangan
               </p>
-              <p className="mt-2 font-display text-4xl font-bold text-[#D6A85F]">
+              <p className="mt-2 font-display text-4xl font-bold text-[#8B5CF6]">
                 {overallPercentage}%
               </p>
               <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-white/10">
                 <div
-                  className="h-full rounded-full bg-[#D6A85F]"
+                  className="h-full rounded-full bg-[#8B5CF6]"
                   style={{ width: `${overallPercentage}%` }}
                 />
               </div>
@@ -382,7 +368,7 @@ export const QuizAndProgressPage: React.FC = () => {
                 {remainingCount}
               </p>
               <p className="mt-2 text-xs text-[#A1A1AA]">
-                Guitar: {guitarCompletedCount}/{guitarTotalCount} · Theory: {theoryCompletedCount}/{theoryTotalCount}
+                6 kategori aktif di Learn Music
               </p>
             </div>
 
@@ -411,7 +397,7 @@ export const QuizAndProgressPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setShowAllTopics((v) => !v)}
-                  className="text-xs font-semibold text-[#D6A85F] hover:underline cursor-pointer"
+                  className="text-xs font-semibold text-[#8B5CF6] hover:underline cursor-pointer"
                 >
                   {showAllTopics ? 'Tampilkan Ringkas' : `Lihat Semua (${allCurriculumItems.length})`}
                 </button>
@@ -434,7 +420,7 @@ export const QuizAndProgressPage: React.FC = () => {
                             key={item.id}
                             className="flex items-center justify-between gap-2 rounded-xl border border-white/8 bg-[#0d0d0d] px-3 py-2 text-xs"
                           >
-                            <Link to={item.to} className="truncate text-white hover:text-[#D6A85F]">
+                            <Link to={item.to} className="truncate text-white hover:text-[#8B5CF6]">
                               {item.title}
                             </Link>
                             <button
@@ -453,7 +439,7 @@ export const QuizAndProgressPage: React.FC = () => {
                 </div>
 
                 <div>
-                  <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-[#D6A85F]">
+                  <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-[#8B5CF6]">
                     Materi Belum Selesai ({pendingTopics.length})
                   </p>
                   <ul className="space-y-1.5 max-h-72 overflow-y-auto pr-1">
@@ -464,14 +450,14 @@ export const QuizAndProgressPage: React.FC = () => {
                           className="flex items-center justify-between gap-2 rounded-xl border border-white/8 bg-[#0d0d0d] px-3 py-2 text-xs"
                         >
                           <Link to={item.to} className="truncate text-[#A1A1AA] hover:text-white">
-                            <span className="text-[10px] text-[#D6A85F]">{item.group}: </span>
+                            <span className="text-[10px] text-[#8B5CF6]">{item.group}: </span>
                             {item.title}
                           </Link>
                           <button
                             type="button"
                             onClick={() => toggleLesson(item.id)}
                             title="Tandai selesai"
-                            className="shrink-0 text-white/30 hover:text-[#D6A85F] cursor-pointer"
+                            className="shrink-0 text-white/30 hover:text-[#8B5CF6] cursor-pointer"
                           >
                             <Circle className="h-4 w-4" />
                           </button>
@@ -486,7 +472,7 @@ export const QuizAndProgressPage: React.FC = () => {
             {/* Quiz Score History */}
             <div className="rounded-3xl border border-white/10 bg-[#121212] p-6 lg:col-span-5">
               <div className="mb-4 flex items-center gap-2">
-                <History className="h-4 w-4 text-[#D6A85F]" />
+                <History className="h-4 w-4 text-[#8B5CF6]" />
                 <h3 className="font-display text-xl font-bold text-white">
                   Riwayat Skor Kuis
                 </h3>
@@ -512,7 +498,7 @@ export const QuizAndProgressPage: React.FC = () => {
                           {attempt.score}/{attempt.total} benar
                         </p>
                       </div>
-                      <span className="shrink-0 rounded-full bg-[#D6A85F]/15 px-3 py-1 font-display text-sm font-bold text-[#D6A85F]">
+                      <span className="shrink-0 rounded-full bg-[#8B5CF6]/15 px-3 py-1 font-display text-sm font-bold text-[#8B5CF6]">
                         {attempt.percentage}%
                       </span>
                     </div>

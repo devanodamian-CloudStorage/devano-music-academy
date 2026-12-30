@@ -1,9 +1,10 @@
 import { useState } from 'react';
-import { Send, Instagram, Youtube, Music2, CheckCircle2 } from 'lucide-react';
+import { MessageSquare, Instagram, Mail, Youtube, Send, CheckCircle2 } from 'lucide-react';
+import { CONTACT_CONFIG } from '../config/contact';
+import { faqItems } from '../data/faqData';
 
 export default function ContactPage() {
   const [name, setName] = useState('');
-  const [subject, setSubject] = useState('');
   const [message, setMessage] = useState('');
   const [sent, setSent] = useState(false);
 
@@ -12,94 +13,93 @@ export default function ContactPage() {
     if (!name.trim() || !message.trim()) return;
     setSent(true);
     setName('');
-    setSubject('');
     setMessage('');
   };
 
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20 space-y-14">
-      <div className="border-b border-[#242424] pb-10 space-y-3">
-        <span className="text-xs uppercase tracking-[0.25em] text-[#D97745]">
-          Contact &amp; Collaboration
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 space-y-16">
+      <div className="border-b border-[#262636] pb-8 space-y-3">
+        <span className="text-xs uppercase tracking-[0.2em] text-[#8B5CF6] font-semibold">
+          Contact
         </span>
-        <h1 className="font-condensed text-5xl sm:text-7xl text-[#F4F1EA]">
-          GET IN TOUCH
+        <h1 className="font-display font-bold text-4xl sm:text-5xl text-[#F8FAFC]">
+          Get in Touch
         </h1>
-        <p className="text-[#A1A1AA] max-w-xl">
-          Terbuka untuk kolaborasi musik, diskusi gitar &amp; teori, atau sesi live performance.
+        <p className="text-[#94A3B8] max-w-xl">
+          Hubungi {CONTACT_CONFIG.ownerName} untuk diskusi musik, pertanyaan belajar, atau
+          kolaborasi.
         </p>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
-        {/* Identity & Social Placeholders */}
         <div className="lg:col-span-5 space-y-6">
-          <div className="bg-[#171717] border border-[#242424] p-6 space-y-3">
-            <div className="text-[10px] uppercase tracking-[0.2em] text-[#D97745]">Identity</div>
-            <h2 className="font-condensed text-3xl text-[#F4F1EA]">DEVANO DAMIAN HERDY</h2>
-            <p className="text-sm text-[#D8C9AA]">Founder of Devano Music Academy</p>
-            <p className="text-xs uppercase tracking-widest text-[#A1A1AA]">
-              SMK Telkom Malang &mdash; X TKJ 2
-            </p>
+          <div className="bg-[#121218] border border-[#262636] rounded-2xl p-6 space-y-4">
+            <div className="text-xs uppercase tracking-widest text-[#8B5CF6] font-semibold">
+              Direct WhatsApp
+            </div>
+            <div className="font-display font-bold text-2xl text-[#F8FAFC]">
+              +{CONTACT_CONFIG.whatsappNumber}
+            </div>
+            <a
+              href={CONTACT_CONFIG.whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-[#8B5CF6] text-white text-sm font-semibold hover:bg-[#7C3AED] transition-colors"
+            >
+              <MessageSquare className="w-4 h-4" />
+              Chat via WhatsApp
+            </a>
           </div>
 
-          <div className="bg-[#171717] border border-[#242424] p-6 space-y-4">
-            <div className="text-[10px] uppercase tracking-[0.2em] text-[#D97745]">
-              Social Channels (Placeholder)
+          <div className="bg-[#121218] border border-[#262636] rounded-2xl p-6 space-y-4">
+            <div className="text-xs uppercase tracking-widest text-[#C4B5FD] font-semibold">
+              Configurable Social Channels
             </div>
-            <div className="space-y-3 text-sm text-[#A1A1AA]">
-              <div className="flex items-center justify-between border-b border-[#242424] pb-2.5">
-                <span className="flex items-center gap-2 text-[#F4F1EA]">
-                  <Instagram className="w-4 h-4 text-[#D97745]" /> Instagram
+            <div className="space-y-3 text-sm text-[#94A3B8]">
+              <div className="flex items-center justify-between border-b border-[#262636] pb-2.5">
+                <span className="flex items-center gap-2 text-[#F8FAFC]">
+                  <Instagram className="w-4 h-4 text-[#8B5CF6]" /> {CONTACT_CONFIG.socials.instagram.label}
                 </span>
-                <span className="text-xs font-mono">[Instagram Link Placeholder]</span>
+                <span className="text-xs">{CONTACT_CONFIG.socials.instagram.handle}</span>
               </div>
-              <div className="flex items-center justify-between border-b border-[#242424] pb-2.5">
-                <span className="flex items-center gap-2 text-[#F4F1EA]">
-                  <Youtube className="w-4 h-4 text-[#D97745]" /> YouTube
+              <div className="flex items-center justify-between border-b border-[#262636] pb-2.5">
+                <span className="flex items-center gap-2 text-[#F8FAFC]">
+                  <Mail className="w-4 h-4 text-[#8B5CF6]" /> {CONTACT_CONFIG.socials.email.label}
                 </span>
-                <span className="text-xs font-mono">[YouTube Link Placeholder]</span>
+                <span className="text-xs">{CONTACT_CONFIG.socials.email.handle}</span>
               </div>
               <div className="flex items-center justify-between">
-                <span className="flex items-center gap-2 text-[#F4F1EA]">
-                  <Music2 className="w-4 h-4 text-[#D97745]" /> TikTok
+                <span className="flex items-center gap-2 text-[#F8FAFC]">
+                  <Youtube className="w-4 h-4 text-[#8B5CF6]" /> {CONTACT_CONFIG.socials.youtube.label}
                 </span>
-                <span className="text-xs font-mono">[TikTok Link Placeholder]</span>
+                <span className="text-xs">{CONTACT_CONFIG.socials.youtube.handle}</span>
               </div>
             </div>
-          </div>
-
-          <div className="bg-[#171717] border border-[#242424] p-6 space-y-2">
-            <div className="text-[10px] uppercase tracking-[0.2em] text-[#D97745]">Collaboration</div>
-            <p className="text-sm text-[#A1A1AA] leading-relaxed">
-              Tertarik berkolaborasi dalam proyek musik independen, jamming akustik, atau berbagi materi
-              edukasi musik? Kirim pesan melalui form di samping.
-            </p>
           </div>
         </div>
 
-        {/* Contact Form */}
-        <div className="lg:col-span-7 bg-[#171717] border border-[#242424] p-6 sm:p-8">
-          <h2 className="font-condensed text-3xl text-[#F4F1EA] mb-6">KIRIM PESAN</h2>
+        <div className="lg:col-span-7 bg-[#121218] border border-[#262636] rounded-2xl p-6 sm:p-8">
+          <h2 className="font-display font-bold text-2xl text-[#F8FAFC] mb-5">Kirim Pesan</h2>
           {sent ? (
-            <div className="bg-[#090909] border border-[#D97745] p-6 space-y-3">
-              <div className="flex items-center gap-2 text-[#D97745] font-semibold">
-                <CheckCircle2 className="w-5 h-5" />
+            <div className="bg-[#07070A] border border-[#8B5CF6] rounded-xl p-6 space-y-3">
+              <div className="flex items-center gap-2 text-[#C4B5FD] font-semibold">
+                <CheckCircle2 className="w-5 h-5 text-[#8B5CF6]" />
                 Pesan berhasil dicatat!
               </div>
-              <p className="text-sm text-[#A1A1AA]">
-                Terima kasih telah menghubungi Devano Music Academy. Anda dapat mengirim pesan lain kapan saja.
+              <p className="text-sm text-[#94A3B8]">
+                Untuk respons lebih cepat, Anda juga dapat langsung menghubungi melalui WhatsApp.
               </p>
               <button
                 onClick={() => setSent(false)}
-                className="text-xs uppercase tracking-widest text-[#D8C9AA] underline"
+                className="text-xs text-[#C4B5FD] underline"
               >
-                Kirim Pesan Lagi
+                Kirim Pesan Lain
               </button>
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
-                <label className="block text-[10px] uppercase tracking-widest text-[#A1A1AA] mb-1.5">
+                <label className="block text-xs uppercase tracking-widest text-[#C4B5FD] mb-1.5">
                   Nama Anda
                 </label>
                 <input
@@ -108,23 +108,11 @@ export default function ContactPage() {
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Masukkan nama..."
-                  className="w-full bg-[#090909] border border-[#242424] px-4 py-3 text-sm text-[#F4F1EA] focus:outline-none focus:border-[#D97745]"
+                  className="w-full bg-[#07070A] border border-[#262636] rounded-lg px-4 py-3 text-sm text-[#F8FAFC] focus:outline-none focus:border-[#8B5CF6]"
                 />
               </div>
               <div>
-                <label className="block text-[10px] uppercase tracking-widest text-[#A1A1AA] mb-1.5">
-                  Topik / Kolaborasi
-                </label>
-                <input
-                  type="text"
-                  value={subject}
-                  onChange={(e) => setSubject(e.target.value)}
-                  placeholder="Contoh: Kolaborasi Live Music / Pertanyaan Gitar"
-                  className="w-full bg-[#090909] border border-[#242424] px-4 py-3 text-sm text-[#F4F1EA] focus:outline-none focus:border-[#D97745]"
-                />
-              </div>
-              <div>
-                <label className="block text-[10px] uppercase tracking-widest text-[#A1A1AA] mb-1.5">
+                <label className="block text-xs uppercase tracking-widest text-[#C4B5FD] mb-1.5">
                   Pesan
                 </label>
                 <textarea
@@ -133,12 +121,12 @@ export default function ContactPage() {
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   placeholder="Tulis pesan Anda di sini..."
-                  className="w-full bg-[#090909] border border-[#242424] px-4 py-3 text-sm text-[#F4F1EA] focus:outline-none focus:border-[#D97745]"
+                  className="w-full bg-[#07070A] border border-[#262636] rounded-lg px-4 py-3 text-sm text-[#F8FAFC] focus:outline-none focus:border-[#8B5CF6]"
                 />
               </div>
               <button
                 type="submit"
-                className="inline-flex items-center gap-2 px-6 py-3.5 bg-[#D97745] text-[#090909] text-xs font-semibold uppercase tracking-widest hover:bg-[#D8C9AA] transition-colors"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-[#8B5CF6] text-white text-sm font-semibold hover:bg-[#7C3AED] transition-colors"
               >
                 <Send className="w-4 h-4" />
                 Kirim Pesan
@@ -147,6 +135,29 @@ export default function ContactPage() {
           )}
         </div>
       </div>
+
+      {/* Full FAQ Section */}
+      <section className="border-t border-[#262636] pt-14 space-y-6">
+        <div className="space-y-1">
+          <span className="text-xs uppercase tracking-[0.2em] text-[#8B5CF6] font-semibold">
+            FAQ
+          </span>
+          <h2 className="font-display font-bold text-3xl text-[#F8FAFC]">
+            Frequently Asked Questions
+          </h2>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {faqItems.map((item) => (
+            <div
+              key={item.q}
+              className="bg-[#121218] border border-[#262636] rounded-xl p-5 space-y-2"
+            >
+              <div className="font-semibold text-[#F8FAFC] text-sm">{item.q}</div>
+              <p className="text-sm text-[#94A3B8] leading-relaxed">{item.a}</p>
+            </div>
+          ))}
+        </div>
+      </section>
     </div>
   );
 }

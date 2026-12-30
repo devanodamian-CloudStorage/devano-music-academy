@@ -41,7 +41,7 @@ export const ScaleExplorerTool: React.FC = () => {
       <div className="grid gap-4 rounded-2xl border border-white/10 bg-[#121212] p-5 lg:grid-cols-12">
         {/* Root Selector */}
         <div className="lg:col-span-5">
-          <p className="mb-2.5 text-xs font-semibold uppercase tracking-[0.18em] text-[#D6A85F]">
+          <p className="mb-2.5 text-xs font-semibold uppercase tracking-[0.18em] text-[#8B5CF6]">
             1. Pilih Nada Dasar (Root)
           </p>
           <div className="flex flex-wrap gap-1.5">
@@ -52,7 +52,7 @@ export const ScaleExplorerTool: React.FC = () => {
                 onClick={() => setRootNote(note)}
                 className={`rounded-lg px-3 py-1.5 text-xs font-bold transition cursor-pointer ${
                   rootNote === note
-                    ? 'bg-[#D6A85F] text-[#090909]'
+                    ? 'bg-[#8B5CF6] text-white'
                     : 'bg-[#171717] text-[#A1A1AA] hover:text-white'
                 }`}
               >
@@ -64,7 +64,7 @@ export const ScaleExplorerTool: React.FC = () => {
 
         {/* Scale Type Selector */}
         <div className="lg:col-span-7">
-          <p className="mb-2.5 text-xs font-semibold uppercase tracking-[0.18em] text-[#D6A85F]">
+          <p className="mb-2.5 text-xs font-semibold uppercase tracking-[0.18em] text-[#8B5CF6]">
             2. Pilih Jenis Tangga Nada (Scale)
           </p>
           <div className="flex flex-wrap gap-2">
@@ -75,7 +75,7 @@ export const ScaleExplorerTool: React.FC = () => {
                 onClick={() => setScaleId(scale.id)}
                 className={`rounded-xl border px-3.5 py-2 text-xs font-semibold transition cursor-pointer ${
                   scale.id === activeScale.id
-                    ? 'border-[#D6A85F] bg-[#D6A85F]/15 text-[#D6A85F]'
+                    ? 'border-[#8B5CF6] bg-[#8B5CF6]/15 text-[#8B5CF6]'
                     : 'border-white/10 bg-[#171717] text-[#A1A1AA] hover:text-white'
                 }`}
               >
@@ -87,19 +87,19 @@ export const ScaleExplorerTool: React.FC = () => {
       </div>
 
       {/* Scale Info + Audio */}
-      <div className="flex flex-col justify-between gap-4 rounded-2xl border border-[#D6A85F]/30 bg-[#121212] p-6 md:flex-row md:items-center">
+      <div className="flex flex-col justify-between gap-4 rounded-2xl border border-[#8B5CF6]/30 bg-[#121212] p-6 md:flex-row md:items-center">
         <div className="space-y-2">
           <div className="flex flex-wrap items-center gap-3">
             <h3 className="font-display text-2xl font-bold text-white">
               {rootNote} {activeScale.name}
             </h3>
-            <span className="rounded-full bg-[#171717] px-3 py-0.5 text-xs text-[#D6A85F]">
+            <span className="rounded-full bg-[#171717] px-3 py-0.5 text-xs text-[#8B5CF6]">
               {activeScale.indonesianName}
             </span>
           </div>
           <p className="text-sm text-[#A1A1AA]">{activeScale.description}</p>
           <p className="text-xs text-white/80">
-            <strong className="text-[#D6A85F]">Formula:</strong> {activeScale.formulaText}
+            <strong className="text-[#8B5CF6]">Formula:</strong> {activeScale.formulaText}
           </p>
           <div className="flex flex-wrap items-center gap-2 pt-1">
             <span className="text-xs text-[#A1A1AA]">Nada:</span>
@@ -108,7 +108,7 @@ export const ScaleExplorerTool: React.FC = () => {
                 key={n}
                 className={`rounded-lg px-2.5 py-1 font-display text-xs font-bold ${
                   i === 0
-                    ? 'bg-[#D6A85F] text-[#090909]'
+                    ? 'bg-[#8B5CF6] text-white'
                     : 'border border-white/10 bg-[#171717] text-white'
                 }`}
               >
@@ -121,7 +121,7 @@ export const ScaleExplorerTool: React.FC = () => {
         <button
           type="button"
           onClick={handlePlayScale}
-          className="inline-flex shrink-0 items-center gap-2 rounded-full bg-[#D6A85F] px-6 py-3 text-xs font-bold text-[#090909] transition hover:bg-[#e5be7e] cursor-pointer"
+          className="inline-flex shrink-0 items-center gap-2 rounded-full bg-[#8B5CF6] px-6 py-3 text-xs font-bold text-[#090909] transition hover:bg-[#A78BFA] cursor-pointer"
         >
           <Play className="h-4 w-4 fill-current" />
           Putar Tangga Nada
@@ -134,7 +134,7 @@ export const ScaleExplorerTool: React.FC = () => {
           <span>Klik nada mana saja pada fretboard untuk mendengarkannya</span>
           <div className="flex items-center gap-4">
             <span className="inline-flex items-center gap-1.5">
-              <span className="h-3 w-3 rounded-full bg-[#D6A85F]" /> Root ({rootNote})
+              <span className="h-3 w-3 rounded-full bg-[#8B5CF6]" /> Root ({rootNote})
             </span>
             <span className="inline-flex items-center gap-1.5">
               <span className="h-3 w-3 rounded-full bg-white/25" /> Scale Tone
@@ -144,9 +144,9 @@ export const ScaleExplorerTool: React.FC = () => {
 
         <div className="min-w-[820px]">
           <div className="mb-2 grid grid-cols-[80px_repeat(15,minmax(0,1fr))] text-center text-[11px] font-semibold text-[#A1A1AA]">
-            <span className="text-left pl-2 text-[#D6A85F]">Senar</span>
+            <span className="text-left pl-2 text-[#8B5CF6]">Senar</span>
             {Array.from({ length: 15 }).map((_, f) => (
-              <span key={f} className={[3, 5, 7, 9, 12].includes(f) ? 'text-[#D6A85F]' : ''}>
+              <span key={f} className={[3, 5, 7, 9, 12].includes(f) ? 'text-[#8B5CF6]' : ''}>
                 {f === 0 ? 'Open' : f}
               </span>
             ))}
@@ -177,14 +177,14 @@ export const ScaleExplorerTool: React.FC = () => {
                       type="button"
                       onClick={() => audioEngine.playGuitarNote(info.frequency, 1.2)}
                       className={`relative z-10 flex h-10 items-center justify-center border-r border-white/10 cursor-pointer ${
-                        f === 0 ? 'border-r-4 border-r-[#D6A85F]/75 bg-black/20' : ''
+                        f === 0 ? 'border-r-4 border-r-[#8B5CF6]/75 bg-black/20' : ''
                       }`}
                     >
                       {inScale && (
                         <span
                           className={`flex h-7 min-w-[28px] items-center justify-center rounded-full px-1.5 text-[11px] font-bold transition hover:scale-110 ${
                             isRoot
-                              ? 'bg-[#D6A85F] text-[#090909] shadow-md shadow-[#D6A85F]/40'
+                              ? 'bg-[#8B5CF6] text-white shadow-md shadow-[#8B5CF6]/40'
                               : 'border border-white/25 bg-[#27272a] text-white'
                           }`}
                         >

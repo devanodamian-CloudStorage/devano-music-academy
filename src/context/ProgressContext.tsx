@@ -1,6 +1,5 @@
 import React, { createContext, useContext, useEffect, useMemo, useState } from 'react'
-import { ALL_GUITAR_TOPIC_IDS } from '../data/guitarLessons'
-import { ALL_THEORY_TOPIC_IDS } from '../data/musicTheory'
+import { ALL_LEARN_LESSON_IDS } from '../data/learnCurriculum'
 
 export interface QuizAttempt {
   id: string
@@ -23,10 +22,6 @@ interface ProgressContextValue {
   completedCount: number
   remainingCount: number
   overallPercentage: number
-  guitarCompletedCount: number
-  guitarTotalCount: number
-  theoryCompletedCount: number
-  theoryTotalCount: number
   isLessonCompleted: (id: string) => boolean
   toggleLesson: (id: string) => void
   markLessonComplete: (id: string) => void
@@ -34,9 +29,7 @@ interface ProgressContextValue {
   resetProgress: () => void
 }
 
-const STORAGE_KEY = 'devano_music_academy_progress_v1'
-const ALL_TOPIC_IDS = [...ALL_GUITAR_TOPIC_IDS, ...ALL_THEORY_TOPIC_IDS]
-
+const STORAGE_KEY = 'devano_music_space_progress_v2'
 const ProgressContext = createContext<ProgressContextValue | undefined>(undefined)
 
 function loadInitialState(): StoredProgressState {
@@ -49,7 +42,7 @@ function loadInitialState(): StoredProgressState {
     const parsed = JSON.parse(raw) as Partial<StoredProgressState>
     return {
       completedLessonIds: Array.isArray(parsed.completedLessonIds)
-        ? parsed.completedLessonIds.filter((id) => ALL_TOPIC_IDS.includes(id))
+        ? parsed.completedLessonIds.filter((id) => ALL_LEARN_LESSON_IDS.includes(id))
         : [],
       quizHistory: Array.isArray(parsed.quizHistory) ? parsed.quizHistory : [],
     }
@@ -71,18 +64,11 @@ export const ProgressProvider: React.FC<{ children: React.ReactNode }> = ({ chil
 
   const value = useMemo<ProgressContextValue>(() => {
     const completedSet = new Set(state.completedLessonIds)
-    const totalLessonsCount = ALL_TOPIC_IDS.length
+    const totalLessonsCount = ALL_LEARN_LESSON_IDS.length
     const completedCount = state.completedLessonIds.length
     const remainingCount = Math.max(0, totalLessonsCount - completedCount)
     const overallPercentage =
       totalLessonsCount > 0 ? Math.round((completedCount / totalLessonsCount) * 100) : 0
-
-    const guitarCompletedCount = ALL_GUITAR_TOPIC_IDS.filter((id) =>
-      completedSet.has(id),
-    ).length
-    const theoryCompletedCount = ALL_THEORY_TOPIC_IDS.filter((id) =>
-      completedSet.has(id),
-    ).length
 
     return {
       completedLessonIds: state.completedLessonIds,
@@ -91,10 +77,6 @@ export const ProgressProvider: React.FC<{ children: React.ReactNode }> = ({ chil
       completedCount,
       remainingCount,
       overallPercentage,
-      guitarCompletedCount,
-      guitarTotalCount: ALL_GUITAR_TOPIC_IDS.length,
-      theoryCompletedCount,
-      theoryTotalCount: ALL_THEORY_TOPIC_IDS.length,
       isLessonCompleted: (id: string) => completedSet.has(id),
       toggleLesson: (id: string) => {
         setState((prev) => {

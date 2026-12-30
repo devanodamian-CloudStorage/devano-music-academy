@@ -40,13 +40,13 @@ export const ChordExplorerTool: React.FC = () => {
       {/* Chord Selector Buttons */}
       <div className="rounded-2xl border border-white/10 bg-[#121212] p-5">
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-          <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#D6A85F]">
+          <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#8B5CF6]">
             Pilih Chord untuk Dieksplorasi
           </span>
           <button
             type="button"
             onClick={() => audioEngine.playChordStrum(getChordFrequencies(chord.frets))}
-            className="inline-flex items-center gap-2 rounded-full bg-[#D6A85F] px-4 py-1.5 text-xs font-bold text-[#090909] transition hover:bg-[#e5be7e] cursor-pointer"
+            className="inline-flex items-center gap-2 rounded-full bg-[#8B5CF6] px-4 py-1.5 text-xs font-bold text-[#090909] transition hover:bg-[#A78BFA] cursor-pointer"
           >
             <Volume2 className="h-3.5 w-3.5" />
             Strum {chord.symbol}
@@ -64,7 +64,7 @@ export const ChordExplorerTool: React.FC = () => {
               }}
               className={`rounded-xl border px-3 py-1.5 text-xs font-semibold transition cursor-pointer ${
                 item.id === chord.id
-                  ? 'border-[#D6A85F] bg-[#D6A85F] text-[#090909]'
+                  ? 'border-[#8B5CF6] bg-[#8B5CF6] text-white'
                   : 'border-white/10 bg-[#171717] text-[#A1A1AA] hover:border-white/25 hover:text-white'
               }`}
             >
@@ -82,7 +82,7 @@ export const ChordExplorerTool: React.FC = () => {
 
         <div className="space-y-5 rounded-3xl border border-white/10 bg-[#121212] p-6 lg:col-span-8">
           <div>
-            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#D6A85F]">
+            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#8B5CF6]">
               {chord.quality} · {chord.difficulty}
             </span>
             <h3 className="mt-1 font-display text-3xl font-bold text-white">
@@ -95,7 +95,7 @@ export const ChordExplorerTool: React.FC = () => {
 
           <div className="grid gap-4 sm:grid-cols-2">
             <div className="rounded-2xl border border-white/10 bg-[#0d0d0d] p-4">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#D6A85F]">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#8B5CF6]">
                 Nada Penyusun Chord
               </p>
               <div className="mt-2 flex flex-wrap gap-2">
@@ -104,7 +104,7 @@ export const ChordExplorerTool: React.FC = () => {
                     key={n}
                     className={`rounded-lg px-3 py-1 font-display text-sm font-bold ${
                       idx === 0
-                        ? 'bg-[#D6A85F] text-[#090909]'
+                        ? 'bg-[#8B5CF6] text-white'
                         : 'border border-white/10 bg-[#171717] text-white'
                     }`}
                   >
@@ -115,7 +115,7 @@ export const ChordExplorerTool: React.FC = () => {
             </div>
 
             <div className="rounded-2xl border border-white/10 bg-[#0d0d0d] p-4">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#D6A85F]">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#8B5CF6]">
                 Struktur &amp; Formula Interval
               </p>
               <p className="mt-2 font-display text-lg font-bold text-white">
@@ -130,15 +130,15 @@ export const ChordExplorerTool: React.FC = () => {
           {/* Fretboard Visualization */}
           <div className="space-y-2">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#D6A85F]">
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#8B5CF6]">
                 Visualisasi Nada Chord di Fretboard (Fret 0–12)
               </p>
               <div className="flex items-center gap-3 text-[11px] text-[#A1A1AA]">
                 <span className="inline-flex items-center gap-1.5">
-                  <span className="h-2.5 w-2.5 rounded-full bg-[#D6A85F]" /> Posisi Voicing Aktif
+                  <span className="h-2.5 w-2.5 rounded-full bg-[#8B5CF6]" /> Posisi Voicing Aktif
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <span className="h-2.5 w-2.5 rounded-full border border-[#D6A85F] bg-[#D6A85F]/20" /> Nada Chord Lainnya
+                  <span className="h-2.5 w-2.5 rounded-full border border-[#8B5CF6] bg-[#8B5CF6]/20" /> Nada Chord Lainnya
                 </span>
               </div>
             </div>
@@ -173,16 +173,16 @@ export const ChordExplorerTool: React.FC = () => {
                             type="button"
                             onClick={() => audioEngine.playGuitarNote(info.frequency, 1.3)}
                             className={`flex h-8 items-center justify-center border-r border-white/10 cursor-pointer ${
-                              f === 0 ? 'border-r-2 border-r-[#D6A85F]/60' : ''
+                              f === 0 ? 'border-r-2 border-r-[#8B5CF6]/60' : ''
                             }`}
                           >
                             {(isVoicing || inChord) && (
                               <span
                                 className={`flex h-6 min-w-[24px] items-center justify-center rounded-full px-1 text-[10px] font-bold ${
                                   isVoicing
-                                    ? 'bg-[#D6A85F] text-[#090909]'
+                                    ? 'bg-[#8B5CF6] text-white'
                                     : isRoot
-                                      ? 'border border-[#D6A85F] bg-[#D6A85F]/25 text-[#D6A85F]'
+                                      ? 'border border-[#8B5CF6] bg-[#8B5CF6]/25 text-[#8B5CF6]'
                                       : 'bg-white/15 text-white'
                                 }`}
                               >

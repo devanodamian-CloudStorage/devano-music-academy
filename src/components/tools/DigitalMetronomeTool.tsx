@@ -110,14 +110,14 @@ export const DigitalMetronomeTool: React.FC = () => {
   return (
     <div className="mx-auto max-w-3xl rounded-3xl border border-white/10 bg-[#121212] p-6 sm:p-10">
       <div className="text-center">
-        <span className="text-xs font-semibold uppercase tracking-[0.22em] text-[#D6A85F]">
+        <span className="text-xs font-semibold uppercase tracking-[0.22em] text-[#8B5CF6]">
           STUDIO DIGITAL METRONOME
         </span>
         <div className="mt-4 flex items-baseline justify-center gap-2">
           <span className="font-display text-7xl font-bold tracking-tight text-white">
             {bpm}
           </span>
-          <span className="text-sm font-semibold uppercase tracking-[0.2em] text-[#D6A85F]">
+          <span className="text-sm font-semibold uppercase tracking-[0.2em] text-[#8B5CF6]">
             BPM
           </span>
         </div>
@@ -138,10 +138,10 @@ export const DigitalMetronomeTool: React.FC = () => {
                 className={`flex h-12 w-12 items-center justify-center rounded-full border-2 font-display text-sm font-bold transition-all duration-100 sm:h-14 sm:w-14 ${
                   active
                     ? isAccent
-                      ? 'scale-110 border-[#D6A85F] bg-[#D6A85F] text-[#090909] shadow-lg shadow-[#D6A85F]/50'
+                      ? 'scale-110 border-[#8B5CF6] bg-[#8B5CF6] text-white shadow-lg shadow-[#8B5CF6]/50'
                       : 'scale-105 border-white bg-white text-[#090909] shadow-md shadow-white/30'
                     : isAccent
-                      ? 'border-[#D6A85F]/40 bg-[#171717] text-[#D6A85F]'
+                      ? 'border-[#8B5CF6]/40 bg-[#171717] text-[#8B5CF6]'
                       : 'border-white/15 bg-[#171717] text-[#A1A1AA]'
                 }`}
               >
@@ -162,7 +162,7 @@ export const DigitalMetronomeTool: React.FC = () => {
             type="button"
             onClick={() => adjustBpm(-5)}
             aria-label="Kurangi 5 BPM"
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-[#171717] text-white transition hover:border-[#D6A85F] cursor-pointer"
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-[#171717] text-white transition hover:border-[#8B5CF6] cursor-pointer"
           >
             <Minus className="h-4 w-4" />
           </button>
@@ -174,14 +174,14 @@ export const DigitalMetronomeTool: React.FC = () => {
             value={bpm}
             onChange={(e) => setBpm(Number(e.target.value))}
             aria-label="Pengaturan BPM"
-            className="h-2 w-full cursor-pointer accent-[#D6A85F]"
+            className="h-2 w-full cursor-pointer accent-[#8B5CF6]"
           />
 
           <button
             type="button"
             onClick={() => adjustBpm(5)}
             aria-label="Tambah 5 BPM"
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-[#171717] text-white transition hover:border-[#D6A85F] cursor-pointer"
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-[#171717] text-white transition hover:border-[#8B5CF6] cursor-pointer"
           >
             <Plus className="h-4 w-4" />
           </button>
@@ -196,7 +196,7 @@ export const DigitalMetronomeTool: React.FC = () => {
               onClick={() => setBpm(preset)}
               className={`rounded-lg px-3 py-1 text-xs font-semibold transition cursor-pointer ${
                 bpm === preset
-                  ? 'bg-[#D6A85F] text-[#090909]'
+                  ? 'bg-[#8B5CF6] text-white'
                   : 'bg-[#171717] text-[#A1A1AA] hover:text-white'
               }`}
             >
@@ -220,7 +220,7 @@ export const DigitalMetronomeTool: React.FC = () => {
               }}
               className={`rounded-lg px-3 py-1.5 text-xs font-bold transition cursor-pointer ${
                 beatsPerBar === ts.beats
-                  ? 'border border-[#D6A85F] bg-[#D6A85F]/15 text-[#D6A85F]'
+                  ? 'border border-[#8B5CF6] bg-[#8B5CF6]/15 text-[#8B5CF6]'
                   : 'border border-white/10 bg-[#171717] text-[#A1A1AA] hover:text-white'
               }`}
             >
@@ -233,7 +233,7 @@ export const DigitalMetronomeTool: React.FC = () => {
           <button
             type="button"
             onClick={handleTapTempo}
-            className="rounded-full border border-white/20 bg-[#171717] px-5 py-2.5 text-xs font-semibold text-white transition hover:border-[#D6A85F] hover:text-[#D6A85F] cursor-pointer"
+            className="rounded-full border border-white/20 bg-[#171717] px-5 py-2.5 text-xs font-semibold text-white transition hover:border-[#8B5CF6] hover:text-[#8B5CF6] cursor-pointer"
           >
             Tap Tempo
           </button>
@@ -249,7 +249,7 @@ export const DigitalMetronomeTool: React.FC = () => {
             className={`inline-flex items-center gap-2 rounded-full px-7 py-2.5 text-sm font-bold transition cursor-pointer ${
               isPlaying
                 ? 'bg-rose-500 text-white hover:bg-rose-600'
-                : 'bg-[#D6A85F] text-[#090909] hover:bg-[#e5be7e]'
+                : 'bg-[#8B5CF6] text-white hover:bg-[#A78BFA]'
             }`}
           >
             {isPlaying ? (

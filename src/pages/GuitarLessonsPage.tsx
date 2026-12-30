@@ -29,8 +29,8 @@ export const GuitarLessonsPage: React.FC = () => {
   const {
     isLessonCompleted,
     toggleLesson,
-    guitarCompletedCount,
-    guitarTotalCount,
+    completedCount: guitarCompletedCount,
+    totalLessonsCount: guitarTotalCount,
   } = useProgress()
 
   const activeModule = useMemo(

@@ -44,7 +44,7 @@ export const ChordLibraryPage: React.FC = () => {
         <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div className="max-w-2xl space-y-3">
-              <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.24em] text-[#D6A85F]">
+              <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.24em] text-[#8B5CF6]">
                 <Music className="h-4 w-4" />
                 GUITAR CHORD ARCHIVE
               </span>
@@ -57,7 +57,7 @@ export const ChordLibraryPage: React.FC = () => {
             </div>
             <Link
               to="/tools?tab=chord-explorer"
-              className="inline-flex shrink-0 items-center gap-2 rounded-full bg-[#D6A85F] px-5 py-2.5 text-xs font-bold text-[#090909] transition hover:bg-[#e5be7e]"
+              className="inline-flex shrink-0 items-center gap-2 rounded-full bg-[#8B5CF6] px-5 py-2.5 text-xs font-bold text-[#090909] transition hover:bg-[#A78BFA]"
             >
               Visualisasi di Chord Explorer
               <ArrowRight className="h-4 w-4" />
@@ -74,7 +74,7 @@ export const ChordLibraryPage: React.FC = () => {
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                   placeholder="Cari chord (mis. Cmaj7, F, Bm, Minor)..."
-                  className="w-full rounded-xl border border-white/10 bg-[#090909] py-2.5 pl-10 pr-4 text-sm text-white placeholder-[#71717a] focus:border-[#D6A85F] focus:outline-none"
+                  className="w-full rounded-xl border border-white/10 bg-[#090909] py-2.5 pl-10 pr-4 text-sm text-white placeholder-[#71717a] focus:border-[#8B5CF6] focus:outline-none"
                 />
               </div>
 
@@ -87,7 +87,7 @@ export const ChordLibraryPage: React.FC = () => {
                     onClick={() => setRootFilter(root)}
                     className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition cursor-pointer ${
                       rootFilter === root
-                        ? 'bg-[#D6A85F] text-[#090909]'
+                        ? 'bg-[#8B5CF6] text-white'
                         : 'bg-[#171717] text-[#A1A1AA] hover:text-white'
                     }`}
                   >
@@ -105,7 +105,7 @@ export const ChordLibraryPage: React.FC = () => {
                   onClick={() => setQualityFilter(q)}
                   className={`rounded-full border px-3.5 py-1.5 text-xs font-medium transition cursor-pointer ${
                     qualityFilter === q
-                      ? 'border-[#D6A85F] bg-[#D6A85F]/15 text-[#D6A85F]'
+                      ? 'border-[#8B5CF6] bg-[#8B5CF6]/15 text-[#8B5CF6]'
                       : 'border-white/10 bg-[#171717] text-[#A1A1AA] hover:text-white'
                   }`}
                 >
@@ -137,7 +137,7 @@ export const ChordLibraryPage: React.FC = () => {
                 setQualityFilter('All')
                 setRootFilter('All')
               }}
-              className="mt-4 rounded-full bg-[#D6A85F] px-5 py-2 text-xs font-bold text-[#090909] cursor-pointer"
+              className="mt-4 rounded-full bg-[#8B5CF6] px-5 py-2 text-xs font-bold text-[#090909] cursor-pointer"
             >
               Reset Filter
             </button>
@@ -149,7 +149,7 @@ export const ChordLibraryPage: React.FC = () => {
                 <ChordDiagram chord={chord} />
                 <div className="mt-2 rounded-2xl border border-white/5 bg-[#101010] px-4 py-3 text-xs text-[#A1A1AA]">
                   <div className="mb-1 flex items-center justify-between">
-                    <span className="font-semibold text-[#D6A85F]">{chord.quality}</span>
+                    <span className="font-semibold text-[#8B5CF6]">{chord.quality}</span>
                     <span>{chord.difficulty}</span>
                   </div>
                   <p className="leading-relaxed">{chord.description}</p>
