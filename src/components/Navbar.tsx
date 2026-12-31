@@ -6,6 +6,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 const navLinks = [
   { name: 'Home', path: '/' },
   { name: 'Learn Music', path: '/learn' },
+  { name: 'Chord & Fretboard', path: '/chord-academy' },
   { name: 'Music Library', path: '/library' },
   { name: 'Ask Devano', path: '/ask' },
   { name: 'Music Consultation', path: '/consultation' },

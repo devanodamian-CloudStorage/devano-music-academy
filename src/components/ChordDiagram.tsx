@@ -1,224 +1,72 @@
-import React from 'react'
-import { Volume2 } from 'lucide-react'
-import { type ChordDefinition, getChordFrequencies } from '../data/chordsData'
-import { audioEngine } from '../utils/audioEngine'
-
 interface ChordDiagramProps {
-  chord: ChordDefinition
-  compact?: boolean
-  showNotes?: boolean
+  chord: {
+    name: string;
+    baseFret?: number;
+    frets: (number | 'x' | -1)[];
+    fingers: (number | 0 | 'x' | -1)[];
+  };
+  compact?: boolean;
 }
 
-export const ChordDiagram: React.FC<ChordDiagramProps> = ({
-  chord,
-  compact = false,
-  showNotes = true,
-}) => {
-  const activeFrets = chord.frets.filter((f) => f > 0)
-  const minFret = activeFrets.length > 0 ? Math.min(...activeFrets) : 1
-  const maxFret = activeFrets.length > 0 ? Math.max(...activeFrets) : 4
-  const startFret = chord.baseFret ?? (maxFret > 4 ? minFret : 1)
-  const fretCount = 4
-
-  const width = compact ? 156 : 196
-  const height = compact ? 176 : 216
-  const padX = compact ? 24 : 30
-  const padTop = compact ? 34 : 42
-  const gridWidth = width - padX * 2
-  const gridHeight = height - padTop - 22
-  const stringGap = gridWidth / 5
-  const fretGap = gridHeight / fretCount
-
-  const handlePlay = () => {
-    audioEngine.playChordStrum(getChordFrequencies(chord.frets))
-  }
+export function ChordDiagram({ chord }: ChordDiagramProps) {
+  const startFret = chord.baseFret && chord.baseFret > 1 ? chord.baseFret : 1;
+  const fretCount = 5;
+  const stringNames = ['E', 'A', 'D', 'G', 'B', 'e'];
 
   return (
-    <div className="group flex flex-col items-center rounded-2xl border border-white/10 bg-[#141418] p-4 transition-all duration-300 hover:border-[#8B5CF6]/55 hover:bg-[#191922]">
-      <div className="mb-2 flex w-full items-center justify-between gap-2">
-        <div>
-          <span className="font-display text-xl font-bold text-white">{chord.symbol}</span>
-          <p className="text-xs text-[#A1A1AA]">{chord.name}</p>
+    <div className="bg-[#07070A] border border-[#262636] rounded-xl p-4 inline-flex flex-col items-center">
+      <div className="text-xs font-semibold text-[#F8FAFC] mb-2">{chord.name}</div>
+      <div className="relative">
+        {/* Top markers: X or O */}
+        <div className="grid grid-cols-6 gap-3 w-36 text-center text-[10px] font-mono mb-1">
+          {chord.frets.map((f, i) => (
+            <div key={i} className={f === 'x' ? 'text-red-400' : f === 0 ? 'text-[#C4B5FD]' : 'text-transparent'}>
+              {f === 'x' ? 'X' : f === 0 ? 'O' : '.'}
+            </div>
+          ))}
         </div>
-        <button
-          type="button"
-          onClick={handlePlay}
-          title={`Dengarkan suara ${chord.name}`}
-          className="inline-flex items-center gap-1.5 rounded-full border border-[#8B5CF6]/40 bg-[#8B5CF6]/15 px-3 py-1 text-xs font-medium text-[#C4B5FD] transition hover:bg-[#8B5CF6] hover:text-white cursor-pointer"
-        >
-          <Volume2 className="h-3.5 w-3.5" />
-          Play
-        </button>
+
+        {/* Fretboard Grid */}
+        <div className="relative w-36 border-t-4 border-[#F8FAFC]">
+          {startFret > 1 && (
+            <span className="absolute -left-6 top-1 text-[10px] font-mono text-[#C4B5FD]">
+              {startFret}fr
+            </span>
+          )}
+          {Array.from({ length: fretCount }, (_, row) => {
+            const currentFret = startFret + row;
+            return (
+              <div key={row} className="grid grid-cols-6 h-7 border-b border-[#262636] relative">
+                {chord.frets.map((f, strIdx) => {
+                  const isPressed = typeof f === 'number' && f === currentFret;
+                  const finger = chord.fingers[strIdx];
+                  return (
+                    <div
+                      key={strIdx}
+                      className="border-r last:border-r-0 border-[#262636] flex items-center justify-center relative"
+                    >
+                      {isPressed && (
+                        <span className="w-5 h-5 rounded-full bg-[#8B5CF6] text-white text-[10px] font-bold flex items-center justify-center z-10 shadow">
+                          {finger !== 0 && finger !== 'x' ? finger : ''}
+                        </span>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            );
+          })}
+        </div>
+
+        {/* Bottom String Names */}
+        <div className="grid grid-cols-6 gap-3 w-36 text-center text-[10px] font-mono text-[#94A3B8] mt-1.5">
+          {stringNames.map((s, i) => (
+            <div key={i}>{s}</div>
+          ))}
+        </div>
       </div>
-
-      <svg
-        viewBox={`0 0 ${width} ${height}`}
-        className={compact ? 'w-36 h-40' : 'w-44 h-48'}
-        aria-label={`Diagram chord ${chord.name}`}
-      >
-        {/* Base fret label if > 1 */}
-        {startFret > 1 && (
-          <text
-            x={padX - 10}
-            y={padTop + fretGap * 0.65}
-            textAnchor="end"
-            className="fill-[#C4B5FD] text-[11px] font-semibold"
-          >
-            {startFret}fr
-          </text>
-        )}
-
-        {/* Nut (thick bar at fret 1 if startFret === 1) */}
-        <line
-          x1={padX}
-          y1={padTop}
-          x2={padX + gridWidth}
-          y2={padTop}
-          stroke={startFret === 1 ? '#C4B5FD' : '#52525B'}
-          strokeWidth={startFret === 1 ? 4.5 : 1.5}
-          strokeLinecap="round"
-        />
-
-        {/* Fret horizontal lines */}
-        {Array.from({ length: fretCount }).map((_, idx) => {
-          const y = padTop + (idx + 1) * fretGap
-          return (
-            <line
-              key={`fret-${idx}`}
-              x1={padX}
-              y1={y}
-              x2={padX + gridWidth}
-              y2={y}
-              stroke="#2E2E3A"
-              strokeWidth={1.25}
-            />
-          )
-        })}
-
-        {/* Vertical strings (6 to 1, left to right) */}
-        {Array.from({ length: 6 }).map((_, sIdx) => {
-          const x = padX + sIdx * stringGap
-          return (
-            <line
-              key={`str-${sIdx}`}
-              x1={x}
-              y1={padTop}
-              x2={x}
-              y2={padTop + gridHeight}
-              stroke="#52525B"
-              strokeWidth={1.8 - sIdx * 0.14}
-            />
-          )
-        })}
-
-        {/* Barre indicator */}
-        {chord.barre && (
-          (() => {
-            const relFret = chord.barre.fret - startFret + 1
-            if (relFret < 1 || relFret > fretCount) return null
-            const y = padTop + (relFret - 0.5) * fretGap
-            const leftIdx = 6 - chord.barre.fromString
-            const rightIdx = 6 - chord.barre.toString
-            const x1 = padX + leftIdx * stringGap
-            const x2 = padX + rightIdx * stringGap
-            return (
-              <line
-                x1={x1}
-                y1={y}
-                x2={x2}
-                y2={y}
-                stroke="#8B5CF6"
-                strokeWidth={compact ? 11 : 13}
-                strokeLinecap="round"
-                opacity={0.92}
-              />
-            )
-          })()
-        )}
-
-        {/* Open / Muted markers & Finger dots */}
-        {chord.frets.map((fret, idx) => {
-          const x = padX + idx * stringGap
-          if (fret === -1) {
-            return (
-              <text
-                key={`mark-${idx}`}
-                x={x}
-                y={padTop - 10}
-                textAnchor="middle"
-                className="fill-[#71717A] text-[11px] font-bold"
-              >
-                ×
-              </text>
-            )
-          }
-          if (fret === 0) {
-            return (
-              <circle
-                key={`mark-${idx}`}
-                cx={x}
-                cy={padTop - 13}
-                r={4.2}
-                fill="none"
-                stroke="#C4B5FD"
-                strokeWidth={1.6}
-              />
-            )
-          }
-
-          const relFret = fret - startFret + 1
-          if (relFret < 1 || relFret > fretCount) return null
-          const y = padTop + (relFret - 0.5) * fretGap
-          const fingerNum = chord.fingers[idx]
-
-          return (
-            <g key={`dot-${idx}`}>
-              <circle
-                cx={x}
-                cy={y}
-                r={compact ? 7 : 8.5}
-                fill="#8B5CF6"
-                stroke="#090909"
-                strokeWidth={1.5}
-              />
-              {fingerNum > 0 && (
-                <text
-                  x={x}
-                  y={y + 3.5}
-                  textAnchor="middle"
-                  className="fill-white text-[10px] font-bold"
-                >
-                  {fingerNum}
-                </text>
-              )}
-            </g>
-          )
-        })}
-
-        {/* Bottom string names */}
-        {['E', 'A', 'D', 'G', 'B', 'e'].map((label, idx) => (
-          <text
-            key={`lbl-${idx}`}
-            x={padX + idx * stringGap}
-            y={height - 5}
-            textAnchor="middle"
-            className="fill-[#71717A] text-[10px] font-medium"
-          >
-            {label}
-          </text>
-        ))}
-      </svg>
-
-      {showNotes && (
-        <div className="mt-2 flex w-full items-center justify-between border-t border-white/10 pt-2.5 text-xs">
-          <span className="text-[#A1A1AA]">
-            Nada: <strong className="text-white">{chord.notes.join(' · ')}</strong>
-          </span>
-          <span className="rounded bg-[#8B5CF6]/15 px-2 py-0.5 text-[11px] text-[#C4B5FD]">
-            {chord.formula}
-          </span>
-        </div>
-      )}
     </div>
-  )
+  );
 }
+
+export default ChordDiagram;

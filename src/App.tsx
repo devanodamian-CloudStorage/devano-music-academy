@@ -10,6 +10,7 @@ import ConsultationPage from './pages/ConsultationPage';
 import AboutPage from './pages/AboutPage';
 import ContactPage from './pages/ContactPage';
 import ToolsPage from './pages/ToolsPage';
+import GuitarChordAcademyPage from './pages/GuitarChordAcademyPage';
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -35,6 +36,7 @@ export default function App() {
             <Route path="/about" element={<AboutPage />} />
             <Route path="/contact" element={<ContactPage />} />
             <Route path="/tools" element={<ToolsPage />} />
+            <Route path="/chord-academy" element={<GuitarChordAcademyPage />} />
             {/* Legacy route redirects so existing links never break */}
             <Route path="/guitar-academy" element={<Navigate to="/learn" replace />} />
             <Route path="/music-theory" element={<Navigate to="/learn?cat=music-theory" replace />} />
